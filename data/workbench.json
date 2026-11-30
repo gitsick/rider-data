@@ -1,7 +1,7 @@
 {
   "schemaVer": 1,
-  "generatedAt": "2026-11-29 11:11:36",
-  "runDate": "2026-11-29",
+  "generatedAt": "2026-11-30 04:35:45",
+  "runDate": "2026-11-30",
   "tasks": [
     {
       "id": "kaohe-daily",
@@ -320,10 +320,6 @@
       "gaps": {
         "days": [
           {
-            "date": "2026-10-31",
-            "state": "pre"
-          },
-          {
             "date": "2026-11-01",
             "state": "pre"
           },
@@ -438,10 +434,14 @@
           {
             "date": "2026-11-29",
             "state": "gap"
+          },
+          {
+            "date": "2026-11-30",
+            "state": "gap"
           }
         ],
         "firstDate": "2026-11-11",
-        "gapCount": 6,
+        "gapCount": 7,
         "failCount": 0,
         "passCount": 13
       },
@@ -756,10 +756,6 @@
       "gaps": {
         "days": [
           {
-            "date": "2026-10-31",
-            "state": "pass"
-          },
-          {
             "date": "2026-11-01",
             "state": "pass"
           },
@@ -874,12 +870,16 @@
           {
             "date": "2026-11-29",
             "state": "gap"
+          },
+          {
+            "date": "2026-11-30",
+            "state": "gap"
           }
         ],
         "firstDate": "2026-10-17",
-        "gapCount": 6,
+        "gapCount": 7,
         "failCount": 0,
-        "passCount": 24
+        "passCount": 23
       },
       "durTrend": [
         114,
@@ -1225,10 +1225,6 @@
       "gaps": {
         "days": [
           {
-            "date": "2026-10-31",
-            "state": "pre"
-          },
-          {
             "date": "2026-11-01",
             "state": "pre"
           },
@@ -1343,10 +1339,14 @@
           {
             "date": "2026-11-29",
             "state": "gap"
+          },
+          {
+            "date": "2026-11-30",
+            "state": "gap"
           }
         ],
         "firstDate": "2026-11-15",
-        "gapCount": 3,
+        "gapCount": 4,
         "failCount": 0,
         "passCount": 12
       },
@@ -1379,11 +1379,7 @@
       "monitor": {
         "cadence": "daily",
         "trigger": "每日 10:00",
-        "expectHour": 10,
-        "doneToday": false,
-        "expect": true,
-        "overdue": true,
-        "overdueText": "今日应跑（每日 10:00）但无任何留痕"
+        "expect": true
       },
       "timer": {
         "state": "ok",
@@ -1424,8 +1420,8 @@
         "expectHour": 16,
         "doneToday": false,
         "expect": true,
-        "overdue": true,
-        "overdueText": "今日应跑（每日 16:00）但尚无今日留痕"
+        "overdue": false,
+        "overdueText": ""
       },
       "timer": {
         "state": "ok",
@@ -1700,10 +1696,6 @@
       "gaps": {
         "days": [
           {
-            "date": "2026-10-31",
-            "state": "pre"
-          },
-          {
             "date": "2026-11-01",
             "state": "pre"
           },
@@ -1818,10 +1810,14 @@
           {
             "date": "2026-11-29",
             "state": "gap"
+          },
+          {
+            "date": "2026-11-30",
+            "state": "gap"
           }
         ],
         "firstDate": "2026-11-12",
-        "gapCount": 4,
+        "gapCount": 5,
         "failCount": 0,
         "passCount": 14
       },
@@ -1907,19 +1903,19 @@
       "id": "rider-login-confirm",
       "name": "骑手答卷扫码确认取数（人工确认窗 + 超时跳过）",
       "type": "command",
-      "trigger": "每日 19:30（WorkBuddy 自动化承接；到点检测问卷星登录态，已登录则取数落本地 xlsx，未登录双通道提醒+等待至 20:00，超时跳过不阻断）",
+      "trigger": "每日 19:30（WorkBuddy 自动化承接；到点检测问卷星登录态，已登录则取数落本地 xlsx，未登录由 WorkBuddy 会话提醒+等待至 20:00，超时跳过不阻断）",
       "cwd": "F:\\work\\mtcapacity\\pro\\rider-hourly",
       "entry": "python tools\\rider_login_confirm.py --deadline 20:00 --wait-min 30",
-      "note": "R-LOGIN-CONFIRM（2026-11-26）：补齐「问卷星频控/登录失效 → 人工扫码确认」的定时入口。此前统一链 automation prompt 明令「不自动补跑扫码或取数任务」，答卷取数连续 resultlimit 跳过、数据日停滞时无自动化的补救路径；本任务为该降级态提供带指定时间窗的人工确认门。语义：每日 19:30 检测华东/华南登录态——①两区 OK → 只跑 check_region 答卷取数段落本地 xlsx（不部署、不改看板产物），xlsx mtime 变新由统一链下一轮 R-UNIFY 门控接手部署，绝不双部署；②未登录/受限/读不到 → 大象群(DX_ALERT_GID)+桌面通知双通道提醒人工扫码，等待窗口 30min（clamp 到 deadline，不越过）内每 120s 轮询，窗口内恢复则走①，超时未扫码则打印跳过原因并 exit 0（明细/部署链不受影响，非整链失败）。脚本 tools/rider_login_confirm.py 复用 rider_hourly 的 check_region/current_wjx_state 单源，状态留痕 cache/rider_login_confirm_state.json；含 --dry-run/--fake-state 只读验证开关。WorkBuddy 自动化 id=a6f6e6cc-2e9f-4562-a168-d5188c6a0dfd「骑手答卷扫码确认取数（人工确认窗+超时跳过）」FREQ=DAILY;BYHOUR=19;BYMINUTE=30（与 deadline 20:00 / wait-min 30 对齐，取数成功后 20:00 周期统一链接手部署）。2026-11-27 巡检发现该自动化曾被置 PAUSED，已恢复 ACTIVE；R-WJX-HTTP/R-WJX-ENSURE 后统一链已内置登录态自愈前置门控，本任务保留为「需真人扫码」的人工确认兜底，不与自愈门控冲突。桌面注册表不含该 WorkBuddy 自动化，保留 wiringDeferred 照实声明，新增 workbuddyAutomationId/workbuddyRrule 供 lib.sched.coverage_gaps 核对 WorkBuddy 运行态（R-WB-WIRING）。",
+      "note": "R-LOGIN-CONFIRM（2026-11-26）：补齐「问卷星频控/登录失效 → 人工扫码确认」的定时入口。此前统一链 automation prompt 明令「不自动补跑扫码或取数任务」，答卷取数连续 resultlimit 跳过、数据日停滞时无自动化的补救路径；本任务为该降级态提供带指定时间窗的人工确认门。语义：每日 19:30 检测华东/华南登录态——①两区 OK → 只跑 check_region 答卷取数段落本地 xlsx（不部署、不改看板产物），xlsx mtime 变新由统一链下一轮 R-UNIFY 门控接手部署，绝不双部署；②未登录/受限/读不到 → WorkBuddy 自动化会话提醒人工扫码（R-WB-CUT 2026-11-29：移除 catdesk 桌面通知 CLI，改 stdout 醒目块 + state.json notified 留痕，零 CatPaw 外部进程依赖），等待窗口 30min（clamp 到 deadline，不越过）内每 120s 轮询，窗口内恢复则走①，超时未扫码则打印跳过原因并 exit 0（明细/部署链不受影响，非整链失败）。脚本 tools/rider_login_confirm.py 复用 rider_hourly 的 check_region/current_wjx_state 单源，状态留痕 cache/rider_login_confirm_state.json；含 --dry-run/--fake-state 只读验证开关。WorkBuddy 自动化 id=a6f6e6cc-2e9f-4562-a168-d5188c6a0dfd「骑手答卷扫码确认取数（人工确认窗+超时跳过）」FREQ=DAILY;BYHOUR=19;BYMINUTE=30（与 deadline 20:00 / wait-min 30 对齐，取数成功后 20:00 周期统一链接手部署）。2026-11-27 巡检发现该自动化曾被置 PAUSED，已恢复 ACTIVE；R-WJX-HTTP/R-WJX-ENSURE 后统一链已内置登录态自愈前置门控，本任务保留为「需真人扫码」的人工确认兜底，不与自愈门控冲突。桌面注册表不含该 WorkBuddy 自动化，保留 wiringDeferred 照实声明，新增 workbuddyAutomationId/workbuddyRrule 供 lib.sched.coverage_gaps 核对 WorkBuddy 运行态（R-WB-WIRING）。R-WB-CUT（2026-11-29）：脚本最后一个 CatPaw 运行态依赖（catdesk-xiaoxia.cmd 桌面通知，连续 rc=1 未送达）已移除，提醒改由 WorkBuddy 自动化会话承载；自动化 prompt 同步纠偏，大象群/双通道/catdesk 文案退役。",
       "last": null,
       "monitor": {
         "cadence": "daily",
-        "trigger": "每日 19:30（WorkBuddy 自动化承接；到点检测问卷星登录态，已登录则取数落本地 xlsx，未登录双通道提醒+等待至 20:00，超时跳过不阻断）",
+        "trigger": "每日 19:30（WorkBuddy 自动化承接；到点检测问卷星登录态，已登录则取数落本地 xlsx，未登录由 WorkBuddy 会话提醒+等待至 20:00，超时跳过不阻断）",
         "expectHour": null,
         "doneToday": false,
         "expect": true,
         "overdue": true,
-        "overdueText": "今日应跑（每日 19:30（WorkBuddy 自动化承接；到点检测问卷星登录态，已登录则取数落本地 xlsx，未登录双通道提醒+等待至 20:00，超时跳过不阻断））但无任何留痕"
+        "overdueText": "今日应跑（每日 19:30（WorkBuddy 自动化承接；到点检测问卷星登录态，已登录则取数落本地 xlsx，未登录由 WorkBuddy 会话提醒+等待至 20:00，超时跳过不阻断））但无任何留痕"
       },
       "timer": null,
       "heal": {
@@ -1956,7 +1952,7 @@
         "trigger": "每小时整点（WorkBuddy 自动化承接；只读检查，不与 rider-detail-sync ：40 的部署链争锁）",
         "expect": true,
         "overdue": true,
-        "overdueText": "运行超时（距上次 122.3h）"
+        "overdueText": "运行超时（距上次 139.7h）"
       },
       "timer": null,
       "heal": {
@@ -1987,10 +1983,6 @@
       ],
       "gaps": {
         "days": [
-          {
-            "date": "2026-10-31",
-            "state": "pre"
-          },
           {
             "date": "2026-11-01",
             "state": "pre"
@@ -2106,10 +2098,14 @@
           {
             "date": "2026-11-29",
             "state": "gap"
+          },
+          {
+            "date": "2026-11-30",
+            "state": "gap"
           }
         ],
         "firstDate": "2026-11-24",
-        "gapCount": 5,
+        "gapCount": 6,
         "failCount": 0,
         "passCount": 1
       },
@@ -2127,11 +2123,7 @@
       "monitor": {
         "cadence": "daily",
         "trigger": "每日 10:30",
-        "expectHour": 10,
-        "doneToday": false,
-        "expect": true,
-        "overdue": true,
-        "overdueText": "今日应跑（每日 10:30）但无任何留痕"
+        "expect": true
       },
       "timer": {
         "state": "ok",
@@ -2163,11 +2155,7 @@
       "monitor": {
         "cadence": "daily",
         "trigger": "每日 10:45",
-        "expectHour": 10,
-        "doneToday": false,
-        "expect": true,
-        "overdue": true,
-        "overdueText": "今日应跑（每日 10:45）但无任何留痕"
+        "expect": true
       },
       "timer": {
         "state": "ok",
@@ -2453,10 +2441,6 @@
       "gaps": {
         "days": [
           {
-            "date": "2026-10-31",
-            "state": "gap"
-          },
-          {
             "date": "2026-11-01",
             "state": "gap"
           },
@@ -2570,6 +2554,10 @@
           },
           {
             "date": "2026-11-29",
+            "state": "gap"
+          },
+          {
+            "date": "2026-11-30",
             "state": "gap"
           }
         ],
@@ -2635,10 +2623,6 @@
       "gaps": {
         "days": [
           {
-            "date": "2026-10-31",
-            "state": "pre"
-          },
-          {
             "date": "2026-11-01",
             "state": "pre"
           },
@@ -2753,10 +2737,14 @@
           {
             "date": "2026-11-29",
             "state": "gap"
+          },
+          {
+            "date": "2026-11-30",
+            "state": "gap"
           }
         ],
         "firstDate": "2026-11-03",
-        "gapCount": 25,
+        "gapCount": 26,
         "failCount": 0,
         "passCount": 2
       },
@@ -2780,7 +2768,7 @@
         "trigger": "每 2 小时（FREQ=HOURLY;INTERVAL=2；2026-11-14 起桌面自动化承接）",
         "expect": true,
         "overdue": true,
-        "overdueText": "运行超时（距上次 59.2h）"
+        "overdueText": "运行超时（距上次 76.6h）"
       },
       "timer": {
         "state": "ok",
@@ -2797,10 +2785,6 @@
       ],
       "gaps": {
         "days": [
-          {
-            "date": "2026-10-31",
-            "state": "pre"
-          },
           {
             "date": "2026-11-01",
             "state": "pre"
@@ -2916,10 +2900,14 @@
           {
             "date": "2026-11-29",
             "state": "gap"
+          },
+          {
+            "date": "2026-11-30",
+            "state": "gap"
           }
         ],
         "firstDate": "2026-11-27",
-        "gapCount": 2,
+        "gapCount": 3,
         "failCount": 1,
         "passCount": 0
       },
@@ -3033,8 +3021,8 @@
         "expectHour": 12,
         "doneToday": false,
         "expect": true,
-        "overdue": true,
-        "overdueText": "今日应跑（每日 12:00）但尚无今日留痕"
+        "overdue": false,
+        "overdueText": ""
       },
       "timer": {
         "state": "ok",
@@ -3109,10 +3097,6 @@
       ],
       "gaps": {
         "days": [
-          {
-            "date": "2026-10-31",
-            "state": "pre"
-          },
           {
             "date": "2026-11-01",
             "state": "pre"
@@ -3228,10 +3212,14 @@
           {
             "date": "2026-11-29",
             "state": "gap"
+          },
+          {
+            "date": "2026-11-30",
+            "state": "gap"
           }
         ],
         "firstDate": "2026-11-14",
-        "gapCount": 6,
+        "gapCount": 7,
         "failCount": 4,
         "passCount": 6
       },
@@ -3360,10 +3348,6 @@
       "gaps": {
         "days": [
           {
-            "date": "2026-10-31",
-            "state": "pre"
-          },
-          {
             "date": "2026-11-01",
             "state": "pre"
           },
@@ -3478,10 +3462,14 @@
           {
             "date": "2026-11-29",
             "state": "gap"
+          },
+          {
+            "date": "2026-11-30",
+            "state": "gap"
           }
         ],
         "firstDate": "2026-11-21",
-        "gapCount": 8,
+        "gapCount": 9,
         "failCount": 0,
         "passCount": 1
       },
@@ -3575,10 +3563,6 @@
       "gaps": {
         "days": [
           {
-            "date": "2026-10-31",
-            "state": "pre"
-          },
-          {
             "date": "2026-11-01",
             "state": "pre"
           },
@@ -3693,10 +3677,14 @@
           {
             "date": "2026-11-29",
             "state": "gap"
+          },
+          {
+            "date": "2026-11-30",
+            "state": "gap"
           }
         ],
         "firstDate": "2026-11-22",
-        "gapCount": 4,
+        "gapCount": 5,
         "failCount": 0,
         "passCount": 4
       },
@@ -3737,10 +3725,10 @@
     }
   ],
   "audit": {
-    "auditedAt": "2026-11-29 19:11:35",
+    "auditedAt": "2026-11-30 12:33:42",
     "status": "PASS",
-    "pass": 75,
-    "warn": 22,
+    "pass": 73,
+    "warn": 19,
     "fail": 0,
     "checks": [
       {
@@ -3776,7 +3764,7 @@
       {
         "level": "PASS",
         "item": "仓库漂移",
-        "msg": "最新提交: fdb83e89 2026-11-29 19:05:17 +0800 Deploy: 主看板中心构建发布"
+        "msg": "最新提交: f3e1fd46 2026-11-29 19:11:40 +0800 Deploy: 主看板中心构建发布"
       },
       {
         "level": "PASS",
@@ -3786,12 +3774,12 @@
       {
         "level": "WARN",
         "item": "rider-data",
-        "msg": "运力监控日更数据已 77 小时未刷新（阈值 26h）——每日管线可能断链/失败"
+        "msg": "运力监控日更数据已 94 小时未刷新（阈值 26h）——每日管线可能断链/失败"
       },
       {
         "level": "PASS",
         "item": "assessment-legacy",
-        "msg": "单文件产物存在（211 小时前生成）"
+        "msg": "单文件产物存在（229 小时前生成）"
       },
       {
         "level": "PASS",
@@ -3801,12 +3789,12 @@
       {
         "level": "WARN",
         "item": "监控大盘",
-        "msg": "monitor_status 已 59 小时未聚合（阈值 5h，节奏每 2h）——聚合任务疑似断链"
+        "msg": "monitor_status 已 76 小时未聚合（阈值 5h，节奏每 2h）——聚合任务疑似断链"
       },
       {
         "level": "PASS",
         "item": "访问源",
-        "msg": "源新鲜（最新对象 0h 前）且消费同步（滞后 0h 内）"
+        "msg": "源新鲜（最新对象 1h 前）且消费同步（滞后 0h 内）"
       },
       {
         "level": "PASS",
@@ -3894,11 +3882,6 @@
         "msg": "[capacity-daily-selfheal] 定时器排期 10:00 与 expectHour=10 一致"
       },
       {
-        "level": "WARN",
-        "item": "调度配置",
-        "msg": "[capacity-daily-selfheal] 今日应跑（每日 10:00）但无今日成功留痕——疑似断链；command 型可用 run_task.ps1 -Auto 补跑，agent 型手动重跑后 -Record PASS 留痕"
-      },
-      {
         "level": "PASS",
         "item": "调度配置",
         "msg": "[rider-hourly] command 入口可用（pwsh）"
@@ -3912,11 +3895,6 @@
         "level": "PASS",
         "item": "调度配置",
         "msg": "[rider-hourly] 定时器排期 16:00 与 expectHour=16 一致"
-      },
-      {
-        "level": "WARN",
-        "item": "调度配置",
-        "msg": "[rider-hourly] 今日应跑（每日 16:00）但无今日成功留痕——疑似断链；command 型可用 run_task.ps1 -Auto 补跑，agent 型手动重跑后 -Record PASS 留痕"
       },
       {
         "level": "PASS",
@@ -3956,7 +3934,7 @@
       {
         "level": "WARN",
         "item": "调度配置",
-        "msg": "[rider-data-status] 运行超时（距上次 122 h，预期每 1h）——疑似断链"
+        "msg": "[rider-data-status] 运行超时（距上次 139 h，预期每 1h）——疑似断链"
       },
       {
         "level": "PASS",
@@ -3971,22 +3949,12 @@
       {
         "level": "PASS",
         "item": "调度配置",
-        "msg": "[kaohe-daily-selfheal] 已登记按设计无留痕探测（C1）：自愈探测 BI 未发布早退不留 PASS 痕、留痕语义归主跑——无今日留痕非断链"
-      },
-      {
-        "level": "PASS",
-        "item": "调度配置",
         "msg": "[xsp-weekly-selfheal] 已关联定时器"
       },
       {
         "level": "PASS",
         "item": "调度配置",
         "msg": "[xsp-weekly-selfheal] 定时器排期 10:45 与 expectHour=10 一致"
-      },
-      {
-        "level": "PASS",
-        "item": "调度配置",
-        "msg": "[xsp-weekly-selfheal] 已登记按设计无留痕探测（C1）：自愈探测 BI 未发布早退不留 PASS 痕、留痕语义归主跑——无今日留痕非断链"
       },
       {
         "level": "PASS",
@@ -4031,7 +3999,7 @@
       {
         "level": "WARN",
         "item": "调度配置",
-        "msg": "[monitor-aggregate] 运行超时（距上次 59 h，预期每 2h）——疑似断链"
+        "msg": "[monitor-aggregate] 运行超时（距上次 76 h，预期每 2h）——疑似断链"
       },
       {
         "level": "PASS",
@@ -4064,11 +4032,6 @@
         "msg": "[rider-daily-patrol] 定时器排期 12:00 与 expectHour=12 一致"
       },
       {
-        "level": "WARN",
-        "item": "调度配置",
-        "msg": "[rider-daily-patrol] 今日应跑（每日 12:00）但无今日成功留痕——疑似断链；command 型可用 run_task.ps1 -Auto 补跑，agent 型手动重跑后 -Record PASS 留痕"
-      },
-      {
         "level": "PASS",
         "item": "调度配置",
         "msg": "[access-code-patrol] 已关联定时器"
@@ -4076,7 +4039,7 @@
       {
         "level": "WARN",
         "item": "调度配置",
-        "msg": "[access-code-patrol] 运行超时（距上次 67 h，预期每 8h）——疑似断链"
+        "msg": "[access-code-patrol] 运行超时（距上次 84 h，预期每 8h）——疑似断链"
       },
       {
         "level": "PASS",
@@ -4181,7 +4144,7 @@
       {
         "level": "PASS",
         "item": "SkipTests 留痕",
-        "msg": "共 4 行；最近：2026-11-27 12:19:40 | channel=rider-data | mode=cutover | user=hua'wei | reason=reissue"
+        "msg": "共 5 行；最近：2026-11-29 19:11:36 | channel=rider-data | mode=cutover | user=hua'wei | reason=reissue"
       },
       {
         "level": "PASS",
@@ -4211,7 +4174,7 @@
       {
         "level": "PASS",
         "item": "发布清单",
-        "msg": "[rider-data] 回滚可用：整树备份在位（2026-11-29 19:04:57 替换，含 13 文件）"
+        "msg": "[rider-data] 回滚可用：整树备份在位（2026-11-29 19:11:37 替换，含 1 文件）"
       },
       {
         "level": "PASS",
@@ -4226,14 +4189,10 @@
       {
         "level": "WARN",
         "item": "监控聚合自监控兑底",
-        "msg": "[src=monitor-self] {\"level\": \"WARN\", \"src\": \"monitor-self\", \"text\": \"监控大盘聚合停跑 59.2 小时（generatedAt=2026-11-27 08:01:49，阈值 26h）——告警器自身失联则全部告警静默，需恢复聚合\"}"
+        "msg": "[src=monitor-self] {\"level\": \"WARN\", \"src\": \"monitor-self\", \"text\": \"监控大盘聚合停跑 76.5 小时（generatedAt=2026-11-27 08:01:49，阈值 26h）——告警器自身失联则全部告警静默，需恢复聚合\"}"
       }
     ],
     "history": [
-      {
-        "auditedAt": "2026-11-23 13:50:29",
-        "status": "PASS"
-      },
       {
         "auditedAt": "2026-11-23 16:16:36",
         "status": "PASS"
@@ -4285,6 +4244,10 @@
       {
         "auditedAt": "2026-11-29 19:11:35",
         "status": "PASS"
+      },
+      {
+        "auditedAt": "2026-11-30 12:33:42",
+        "status": "PASS"
       }
     ]
   },
@@ -4293,25 +4256,25 @@
       "layer": "调度层",
       "anchor": "sec-tasks",
       "status": "WARN",
-      "detail": "6/19 任务正常 · 13 逾期 · 近 30 天触发断档 44 天"
+      "detail": "11/19 任务正常 · 8 逾期 · 近 30 天触发断档 53 天"
     },
     {
       "layer": "部署层",
       "anchor": "sec-audit",
       "status": "PASS",
-      "detail": "审计 PASS（2026-11-29 19:11:35）"
+      "detail": "审计 PASS（2026-11-30 12:33:42）"
     },
     {
       "layer": "门禁层",
       "anchor": "sec-gates",
       "status": "PASS",
-      "detail": "上轮全链 12 段全过（2026-11-29 19:11:29）"
+      "detail": "本轮发布前置 10 段全过（2026-11-30 12:35:44）"
     },
     {
       "layer": "项目层",
       "anchor": "sec-fresh",
       "status": "WARN",
-      "detail": "2 项目 · 1 产物陈旧（超 26h） · 2 数据滞后（超 2 天），最新产出 1h 前"
+      "detail": "2 项目 · 1 产物陈旧（超 26h） · 2 数据滞后（超 2 天），最新产出 2h 前"
     },
     {
       "layer": "渲染层",
@@ -4330,16 +4293,16 @@
           "size": 411132
         }
       ],
-      "ageHours": 77,
+      "ageHours": 94,
       "stale": true,
       "staleThreshold": 26,
       "dataDate": "2026-11-18",
-      "dataLag": 11,
+      "dataLag": 12,
       "staleData": true,
       "dataLagThreshold": 2,
       "outage": {
         "since": "2026-11-18",
-        "dayCount": 12,
+        "dayCount": 13,
         "cause": null
       }
     },
@@ -4348,17 +4311,17 @@
       "recent": [
         {
           "name": "nov.json",
-          "mtime": "2026-11-29 09:21",
+          "mtime": "2026-11-30 02:10",
           "size": 91674
         },
         {
           "name": "oct.json",
-          "mtime": "2026-11-29 09:21",
+          "mtime": "2026-11-30 02:10",
           "size": 103994
         },
         {
           "name": "sep.json",
-          "mtime": "2026-11-29 09:21",
+          "mtime": "2026-11-30 02:10",
           "size": 88434
         },
         {
@@ -4372,16 +4335,16 @@
           "size": 4282
         }
       ],
-      "ageHours": 1,
+      "ageHours": 2,
       "stale": false,
       "staleThreshold": 26,
       "dataDate": "2026-11-24",
-      "dataLag": 5,
+      "dataLag": 6,
       "staleData": true,
       "dataLagThreshold": 2,
       "outage": {
         "since": "2026-11-25",
-        "dayCount": 5,
+        "dayCount": 6,
         "cause": null
       },
       "validation": [
@@ -4393,7 +4356,7 @@
           "warn": 0,
           "fail": 0,
           "gate": "export-data",
-          "at": "2026-11-29",
+          "at": "2026-11-30",
           "wire": {
             "months": 3,
             "fail": 0
@@ -4407,7 +4370,7 @@
           "warn": 0,
           "fail": 0,
           "gate": "export-data",
-          "at": "2026-11-29",
+          "at": "2026-11-30",
           "wire": {
             "months": 3,
             "fail": 0
@@ -4421,7 +4384,7 @@
           "warn": 0,
           "fail": 0,
           "gate": "export-data",
-          "at": "2026-11-29",
+          "at": "2026-11-30",
           "wire": {
             "months": 3,
             "fail": 0
@@ -4637,7 +4600,7 @@
             }
           ]
         },
-        "ageH": 150,
+        "ageH": 167,
         "totalH": 887,
         "deltaH": 803,
         "gapH": 0
@@ -4691,7 +4654,7 @@
             }
           ]
         },
-        "ageH": 150,
+        "ageH": 168,
         "totalH": 84,
         "deltaH": 0,
         "gapH": 0
@@ -4745,7 +4708,7 @@
             }
           ]
         },
-        "ageH": 150,
+        "ageH": 168,
         "totalH": 84,
         "deltaH": 33,
         "gapH": 50
@@ -4799,7 +4762,7 @@
             }
           ]
         },
-        "ageH": 200,
+        "ageH": 218,
         "totalH": 51,
         "deltaH": -7,
         "gapH": 0
@@ -4853,7 +4816,7 @@
             }
           ]
         },
-        "ageH": 200,
+        "ageH": 218,
         "totalH": 58,
         "deltaH": 58,
         "gapH": 1
@@ -4907,7 +4870,7 @@
             }
           ]
         },
-        "ageH": 202,
+        "ageH": 219,
         "totalH": 0,
         "deltaH": 0,
         "gapH": 21
@@ -4961,7 +4924,7 @@
             }
           ]
         },
-        "ageH": 223,
+        "ageH": 240,
         "totalH": 0,
         "deltaH": -1,
         "gapH": 39
@@ -5015,7 +4978,7 @@
             }
           ]
         },
-        "ageH": 262,
+        "ageH": 279,
         "totalH": 1,
         "deltaH": 1,
         "gapH": 48
@@ -5069,7 +5032,7 @@
             }
           ]
         },
-        "ageH": 310,
+        "ageH": 327,
         "totalH": 0,
         "deltaH": 0,
         "gapH": 1
@@ -5123,7 +5086,7 @@
             }
           ]
         },
-        "ageH": 311,
+        "ageH": 329,
         "totalH": 0,
         "deltaH": -1,
         "gapH": 1
@@ -5177,7 +5140,7 @@
             }
           ]
         },
-        "ageH": 312,
+        "ageH": 330,
         "totalH": 1,
         "deltaH": 0,
         "gapH": 1
@@ -5231,7 +5194,7 @@
             }
           ]
         },
-        "ageH": 313,
+        "ageH": 330,
         "totalH": 1,
         "deltaH": 0,
         "gapH": 1
@@ -5285,7 +5248,7 @@
             }
           ]
         },
-        "ageH": 314,
+        "ageH": 332,
         "totalH": 1,
         "deltaH": 1,
         "gapH": 57
@@ -5339,7 +5302,7 @@
             }
           ]
         },
-        "ageH": 371,
+        "ageH": 388,
         "totalH": null,
         "deltaH": null,
         "gapH": 1
@@ -5393,7 +5356,7 @@
             }
           ]
         },
-        "ageH": 371,
+        "ageH": 389,
         "totalH": 0,
         "deltaH": 0,
         "gapH": 0
@@ -5447,7 +5410,7 @@
             }
           ]
         },
-        "ageH": 371,
+        "ageH": 389,
         "totalH": 0,
         "deltaH": 0,
         "gapH": 0
@@ -5501,7 +5464,7 @@
             }
           ]
         },
-        "ageH": 372,
+        "ageH": 389,
         "totalH": null,
         "deltaH": null,
         "gapH": 0
@@ -5555,7 +5518,7 @@
             }
           ]
         },
-        "ageH": 372,
+        "ageH": 389,
         "totalH": 0,
         "deltaH": 0,
         "gapH": 0
@@ -5609,7 +5572,7 @@
             }
           ]
         },
-        "ageH": 372,
+        "ageH": 390,
         "totalH": 0,
         "deltaH": -1,
         "gapH": 0
@@ -5663,7 +5626,7 @@
             }
           ]
         },
-        "ageH": 372,
+        "ageH": 390,
         "totalH": 1,
         "deltaH": 0,
         "gapH": 6
@@ -5717,7 +5680,7 @@
             }
           ]
         },
-        "ageH": 378,
+        "ageH": 396,
         "totalH": 1,
         "deltaH": 1,
         "gapH": 76
@@ -5771,7 +5734,7 @@
             }
           ]
         },
-        "ageH": 454,
+        "ageH": 472,
         "totalH": null,
         "deltaH": null,
         "gapH": 21
@@ -5825,7 +5788,7 @@
             }
           ]
         },
-        "ageH": 475,
+        "ageH": 492,
         "totalH": null,
         "deltaH": null,
         "gapH": 0
@@ -5879,7 +5842,7 @@
             }
           ]
         },
-        "ageH": 475,
+        "ageH": 493,
         "totalH": null,
         "deltaH": null,
         "gapH": 0
@@ -5933,7 +5896,7 @@
             }
           ]
         },
-        "ageH": 475,
+        "ageH": 493,
         "totalH": null,
         "deltaH": null,
         "gapH": 0
@@ -5987,7 +5950,7 @@
             }
           ]
         },
-        "ageH": 476,
+        "ageH": 493,
         "totalH": null,
         "deltaH": null,
         "gapH": 0
@@ -6041,7 +6004,7 @@
             }
           ]
         },
-        "ageH": 476,
+        "ageH": 493,
         "totalH": null,
         "deltaH": null,
         "gapH": 0
@@ -6095,7 +6058,7 @@
             }
           ]
         },
-        "ageH": 476,
+        "ageH": 493,
         "totalH": null,
         "deltaH": null,
         "gapH": 0
@@ -6149,7 +6112,7 @@
             }
           ]
         },
-        "ageH": 476,
+        "ageH": 493,
         "totalH": 0,
         "deltaH": -1,
         "gapH": 0
@@ -6203,7 +6166,7 @@
             }
           ]
         },
-        "ageH": 476,
+        "ageH": 494,
         "totalH": 1,
         "deltaH": 1,
         "gapH": 2
@@ -6257,7 +6220,7 @@
             }
           ]
         },
-        "ageH": 478,
+        "ageH": 496,
         "totalH": 0,
         "deltaH": 0,
         "gapH": 2
@@ -6311,7 +6274,7 @@
             }
           ]
         },
-        "ageH": 480,
+        "ageH": 497,
         "totalH": 0,
         "deltaH": 0,
         "gapH": 1
@@ -6365,7 +6328,7 @@
             }
           ]
         },
-        "ageH": 481,
+        "ageH": 498,
         "totalH": 0,
         "deltaH": -1,
         "gapH": 0
@@ -6419,7 +6382,7 @@
             }
           ]
         },
-        "ageH": 481,
+        "ageH": 498,
         "totalH": 1,
         "deltaH": 1,
         "gapH": 1
@@ -6473,7 +6436,7 @@
             }
           ]
         },
-        "ageH": 482,
+        "ageH": 499,
         "totalH": 0,
         "deltaH": 0,
         "gapH": 2
@@ -6527,7 +6490,7 @@
             }
           ]
         },
-        "ageH": 484,
+        "ageH": 501,
         "totalH": 0,
         "deltaH": 0,
         "gapH": 0
@@ -6581,7 +6544,7 @@
             }
           ]
         },
-        "ageH": 484,
+        "ageH": 501,
         "totalH": 0,
         "deltaH": 0,
         "gapH": 0
@@ -6635,7 +6598,7 @@
             }
           ]
         },
-        "ageH": 484,
+        "ageH": 502,
         "totalH": 0,
         "deltaH": -1,
         "gapH": 0
@@ -6689,7 +6652,7 @@
             }
           ]
         },
-        "ageH": 485,
+        "ageH": 502,
         "totalH": 1,
         "deltaH": 1,
         "gapH": 1
@@ -6743,7 +6706,7 @@
             }
           ]
         },
-        "ageH": 485,
+        "ageH": 503,
         "totalH": 0,
         "deltaH": null,
         "gapH": null
@@ -7996,241 +7959,241 @@
         "name": "r553-rup-first-run",
         "pct": 80,
         "sev": "",
-        "ageH": 485
+        "ageH": 503
       },
       {
         "name": "r554-archmode-agentroles",
         "pct": 80,
         "sev": "",
-        "ageH": 485
+        "ageH": 502
       },
       {
         "name": "r555-third-orchestrated",
         "pct": 80,
         "sev": "",
-        "ageH": 484
+        "ageH": 502
       },
       {
         "name": "r556-legacy-and-xsp",
         "pct": 40,
         "sev": "",
-        "ageH": 484
+        "ageH": 501
       },
       {
         "name": "r557-plan-closeout",
         "pct": 40,
         "sev": "",
-        "ageH": 484
+        "ageH": 501
       },
       {
         "name": "r558-b1-capacity-resume",
         "pct": 40,
         "sev": "",
-        "ageH": 482
+        "ageH": 499
       },
       {
         "name": "r559-alert-history",
         "pct": 80,
         "sev": "",
-        "ageH": 481
+        "ageH": 498
       },
       {
         "name": "r560-lib-readme-roster",
         "pct": 40,
         "sev": "",
-        "ageH": 481
+        "ageH": 498
       },
       {
         "name": "r561-patrol-trace-wiring",
         "pct": 40,
         "sev": "",
-        "ageH": 480
+        "ageH": 497
       },
       {
         "name": "r562-monitor-aggregate-wiring",
         "pct": 40,
         "sev": "",
-        "ageH": 478
+        "ageH": 496
       },
       {
         "name": "r563-audit-regression-lock",
         "pct": 80,
         "sev": "",
-        "ageH": 476
+        "ageH": 494
       },
       {
         "name": "r564-pull-trace-wiring",
         "pct": 80,
         "sev": "",
-        "ageH": 476
+        "ageH": 493
       },
       {
         "name": "r565-visual-patrol",
         "pct": 20,
         "sev": "",
-        "ageH": 476
+        "ageH": 493
       },
       {
         "name": "r566-dark-patrol",
         "pct": 20,
         "sev": "",
-        "ageH": 476
+        "ageH": 493
       },
       {
         "name": "r567-remaining-pages-patrol",
         "pct": 20,
         "sev": "",
-        "ageH": 476
+        "ageH": 493
       },
       {
         "name": "r568-audit-trace-surface",
         "pct": 20,
         "sev": "",
-        "ageH": 475
+        "ageH": 493
       },
       {
         "name": "r569-heal-intent-exempt",
         "pct": 20,
         "sev": "",
-        "ageH": 475
+        "ageH": 493
       },
       {
         "name": "r570-pending-card-exempt",
         "pct": 20,
         "sev": "",
-        "ageH": 475
+        "ageH": 492
       },
       {
         "name": "r571-style-unify",
         "pct": 20,
         "sev": "",
-        "ageH": 454
+        "ageH": 472
       },
       {
         "name": "r584-monitor-heartbeat",
         "pct": 80,
         "sev": "",
-        "ageH": 378
+        "ageH": 396
       },
       {
         "name": "r585-heal-trace",
         "pct": 80,
         "sev": "",
-        "ageH": 372
+        "ageH": 390
       },
       {
         "name": "r586-orchestration-promote",
         "pct": 40,
         "sev": "",
-        "ageH": 372
+        "ageH": 390
       },
       {
         "name": "r587-metrics-struct",
         "pct": 60,
         "sev": "",
-        "ageH": 372
+        "ageH": 389
       },
       {
         "name": "r588-prose-cleanup",
         "pct": 20,
         "sev": "",
-        "ageH": 372
+        "ageH": 389
       },
       {
         "name": "r589-prompt-guard",
         "pct": 80,
         "sev": "",
-        "ageH": 371
+        "ageH": 389
       },
       {
         "name": "r590-note-label",
         "pct": 20,
         "sev": "",
-        "ageH": 371
+        "ageH": 389
       },
       {
         "name": "r591-trace-guard",
         "pct": 20,
         "sev": "",
-        "ageH": 371
+        "ageH": 388
       },
       {
         "name": "r632-teamflow-optimize",
         "pct": 100,
         "sev": "done",
-        "ageH": 314
+        "ageH": 332
       },
       {
         "name": "r644-teamflow-p2",
         "pct": 80,
         "sev": "done",
-        "ageH": 313
+        "ageH": 330
       },
       {
         "name": "r645-teamflow-p2b",
         "pct": 80,
         "sev": "done",
-        "ageH": 312
+        "ageH": 330
       },
       {
         "name": "r646-teamflow-p2c",
         "pct": 80,
         "sev": "done",
-        "ageH": 311
+        "ageH": 329
       },
       {
         "name": "r647-legacy-exempt",
         "pct": 80,
         "sev": "done",
-        "ageH": 310
+        "ageH": 327
       },
       {
         "name": "r676-ux-checkup-reports",
         "pct": 0,
         "sev": "",
-        "ageH": 262
+        "ageH": 279
       },
       {
         "name": "r722-theme",
         "pct": 0,
         "sev": "",
-        "ageH": 223
+        "ageH": 240
       },
       {
         "name": "r705-negdrill",
         "pct": 0,
         "sev": "",
-        "ageH": 202
+        "ageH": 219
       },
       {
         "name": "r683-kaohe-monthly-ux",
         "pct": 100,
         "sev": "done",
-        "ageH": 200
+        "ageH": 218
       },
       {
         "name": "r684-kaohe-module-data",
         "pct": 100,
         "sev": "done",
-        "ageH": 200
+        "ageH": 218
       },
       {
         "name": "r716-orch",
         "pct": 100,
         "sev": "done",
-        "ageH": 150
+        "ageH": 168
       },
       {
         "name": "r718-orch",
         "pct": 100,
         "sev": "done",
-        "ageH": 150
+        "ageH": 168
       },
       {
         "name": "20261017-efficiency-naming",
         "pct": 100,
         "sev": "done",
-        "ageH": 150
+        "ageH": 167
       }
     ],
     "stall": {
@@ -8255,111 +8218,111 @@
     "legacyWarn": [
       {
         "name": "r591-trace-guard",
-        "ageH": 371
+        "ageH": 388
       },
       {
         "name": "r590-note-label",
-        "ageH": 371
+        "ageH": 389
       },
       {
         "name": "r589-prompt-guard",
-        "ageH": 371
+        "ageH": 389
       },
       {
         "name": "r588-prose-cleanup",
-        "ageH": 372
+        "ageH": 389
       },
       {
         "name": "r587-metrics-struct",
-        "ageH": 372
+        "ageH": 389
       },
       {
         "name": "r586-orchestration-promote",
-        "ageH": 372
+        "ageH": 390
       },
       {
         "name": "r585-heal-trace",
-        "ageH": 372
+        "ageH": 390
       },
       {
         "name": "r584-monitor-heartbeat",
-        "ageH": 378
+        "ageH": 396
       },
       {
         "name": "r571-style-unify",
-        "ageH": 454
+        "ageH": 472
       },
       {
         "name": "r570-pending-card-exempt",
-        "ageH": 475
+        "ageH": 492
       },
       {
         "name": "r569-heal-intent-exempt",
-        "ageH": 475
+        "ageH": 493
       },
       {
         "name": "r568-audit-trace-surface",
-        "ageH": 475
+        "ageH": 493
       },
       {
         "name": "r567-remaining-pages-patrol",
-        "ageH": 476
+        "ageH": 493
       },
       {
         "name": "r566-dark-patrol",
-        "ageH": 476
+        "ageH": 493
       },
       {
         "name": "r565-visual-patrol",
-        "ageH": 476
+        "ageH": 493
       },
       {
         "name": "r564-pull-trace-wiring",
-        "ageH": 476
+        "ageH": 493
       },
       {
         "name": "r563-audit-regression-lock",
-        "ageH": 476
+        "ageH": 494
       },
       {
         "name": "r562-monitor-aggregate-wiring",
-        "ageH": 478
+        "ageH": 496
       },
       {
         "name": "r561-patrol-trace-wiring",
-        "ageH": 480
+        "ageH": 497
       },
       {
         "name": "r560-lib-readme-roster",
-        "ageH": 481
+        "ageH": 498
       },
       {
         "name": "r559-alert-history",
-        "ageH": 481
+        "ageH": 498
       },
       {
         "name": "r558-b1-capacity-resume",
-        "ageH": 482
+        "ageH": 499
       },
       {
         "name": "r557-plan-closeout",
-        "ageH": 484
+        "ageH": 501
       },
       {
         "name": "r556-legacy-and-xsp",
-        "ageH": 484
+        "ageH": 501
       },
       {
         "name": "r555-third-orchestrated",
-        "ageH": 484
+        "ageH": 502
       },
       {
         "name": "r554-archmode-agentroles",
-        "ageH": 485
+        "ageH": 502
       },
       {
         "name": "r553-rup-first-run",
-        "ageH": 485
+        "ageH": 503
       }
     ]
   },
@@ -8381,42 +8344,17 @@
     },
     {
       "level": "WARN",
-      "text": "应跑未跑：运力日更自愈探测 —— 今日应跑（每日 10:00）但无任何留痕，需在对应自动化重跑并留痕",
+      "text": "应跑未跑：骑手答卷扫码确认取数（人工确认窗 + 超时跳过） —— 今日应跑（每日 19:30（WorkBuddy 自动化承接；到点检测问卷星登录态，已登录则取数落本地 xlsx，未登录由 WorkBuddy 会话提醒+等待至 20:00，超时跳过不阻断））但无任何留痕，可用 run_task.ps1 -Auto 自愈",
       "anchor": "sec-tasks"
     },
     {
       "level": "WARN",
-      "text": "应跑未跑：骑手解约数据检查与刷新 —— 今日应跑（每日 16:00）但尚无今日留痕，可用 run_task.ps1 -Auto 自愈",
+      "text": "应跑未跑：骑手看板数据状态检查 —— 运行超时（距上次 139.7h），可用 run_task.ps1 -Auto 自愈",
       "anchor": "sec-tasks"
     },
     {
       "level": "WARN",
-      "text": "应跑未跑：骑手答卷扫码确认取数（人工确认窗 + 超时跳过） —— 今日应跑（每日 19:30（WorkBuddy 自动化承接；到点检测问卷星登录态，已登录则取数落本地 xlsx，未登录双通道提醒+等待至 20:00，超时跳过不阻断））但无任何留痕，可用 run_task.ps1 -Auto 自愈",
-      "anchor": "sec-tasks"
-    },
-    {
-      "level": "WARN",
-      "text": "应跑未跑：骑手看板数据状态检查 —— 运行超时（距上次 122.3h），可用 run_task.ps1 -Auto 自愈",
-      "anchor": "sec-tasks"
-    },
-    {
-      "level": "WARN",
-      "text": "应跑未跑：考核看板发布自愈探测 —— 今日应跑（每日 10:30）但无任何留痕，需在对应自动化重跑并留痕",
-      "anchor": "sec-tasks"
-    },
-    {
-      "level": "WARN",
-      "text": "应跑未跑：新商评周报发布自愈探测 —— 今日应跑（每日 10:45）但无任何留痕，需在对应自动化重跑并留痕",
-      "anchor": "sec-tasks"
-    },
-    {
-      "level": "WARN",
-      "text": "应跑未跑：监控大盘聚合与告警推送 —— 运行超时（距上次 59.2h），需在对应自动化重跑并留痕",
-      "anchor": "sec-tasks"
-    },
-    {
-      "level": "WARN",
-      "text": "应跑未跑：骑手看板每日巡检 —— 今日应跑（每日 12:00）但尚无今日留痕，需在对应自动化重跑并留痕",
+      "text": "应跑未跑：监控大盘聚合与告警推送 —— 运行超时（距上次 76.6h），需在对应自动化重跑并留痕",
       "anchor": "sec-tasks"
     },
     {
@@ -8432,26 +8370,26 @@
     {
       "level": "WARN",
       "anchor": "sec-tasks",
-      "text": "触发断档：9 个任务近 30 天共 44 天零留痕（履约考核看板刷新与备份 6 天 · 新商评考核周报 6 天 · 通用运力监控每日刷新 3 天 · 骑手解约数据检查与刷新 4 天 · 骑手看板数据状态检查 5 天 · 监控大盘聚合与告警推送 2 天 · 骑手看板每日巡检 6 天 · 运力监控日更 8 天 · Agent 平台每日巡检（DAG daily-patrol） 4 天）——断档日历已上工作台；当日缺跑由部署审计自愈兜底自动补跑（R178 -Auto），历史断档为不可补跑窗口（留观不处理）"
+      "text": "触发断档：9 个任务近 30 天共 53 天零留痕（履约考核看板刷新与备份 7 天 · 新商评考核周报 7 天 · 通用运力监控每日刷新 4 天 · 骑手解约数据检查与刷新 5 天 · 骑手看板数据状态检查 6 天 · 监控大盘聚合与告警推送 3 天 · 骑手看板每日巡检 7 天 · 运力监控日更 9 天 · Agent 平台每日巡检（DAG daily-patrol） 5 天）——断档日历已上工作台；当日缺跑由部署审计自愈兜底自动补跑（R178 -Auto），历史断档为不可补跑窗口（留观不处理）"
     },
     {
       "level": "WARN",
-      "text": "审计有 22 项警告（2026-11-29 19:11:35）",
+      "text": "审计有 19 项警告（2026-11-30 12:33:42）",
       "anchor": "sec-audit"
     },
     {
       "level": "WARN",
-      "text": "产物陈旧：通用运力监控（77h 未更新，阈值 26h）",
+      "text": "产物陈旧：通用运力监控（94h 未更新，阈值 26h）",
       "anchor": "sec-fresh"
     },
     {
       "level": "WARN",
-      "text": "看板数据滞后：通用运力监控 数据日期 2026-11-18（滞后 11 天，超 2 天）——疑似源停发第 12 天（自 2026-11-18 起）；确认源批次投递，缺失源补投后按最近可得日期重跑即自动补齐",
+      "text": "看板数据滞后：通用运力监控 数据日期 2026-11-18（滞后 12 天，超 2 天）——疑似源停发第 13 天（自 2026-11-18 起）；确认源批次投递，缺失源补投后按最近可得日期重跑即自动补齐",
       "anchor": "sec-fresh"
     },
     {
       "level": "WARN",
-      "text": "看板数据滞后：履约考核工程 数据日期 2026-11-24（滞后 5 天，超 2 天）——疑似源停发第 5 天（自 2026-11-25 起）；确认源批次投递，缺失源补投后按最近可得日期重跑即自动补齐",
+      "text": "看板数据滞后：履约考核工程 数据日期 2026-11-24（滞后 6 天，超 2 天）——疑似源停发第 6 天（自 2026-11-25 起）；确认源批次投递，缺失源补投后按最近可得日期重跑即自动补齐",
       "anchor": "sec-fresh"
     },
     {
@@ -8647,8 +8585,8 @@
       "mode": "mpa",
       "target": "多页站点 + assets/data",
       "last": {
-        "hash": "fdb83e89",
-        "at": "2026-11-29T19:05:17+08:00",
+        "hash": "f3e1fd46",
+        "at": "2026-11-29T19:11:40+08:00",
         "msg": "Deploy: 主看板中心构建发布"
       }
     },
@@ -8760,11 +8698,6 @@
     ],
     "alertTrend": {
       "days": [
-        {
-          "d": "10-31",
-          "fail": 0,
-          "warn": 0
-        },
         {
           "d": "11-01",
           "fail": 0,
@@ -8909,6 +8842,11 @@
           "d": "11-29",
           "fail": 0,
           "warn": 0
+        },
+        {
+          "d": "11-30",
+          "fail": 0,
+          "warn": 0
         }
       ],
       "failTotal": 16,
@@ -8917,12 +8855,6 @@
     },
     "auditTrend": {
       "days": [
-        {
-          "d": "10-31",
-          "runs": 1,
-          "fails": 0,
-          "warns": 1
-        },
         {
           "d": "11-01",
           "runs": 3,
@@ -9096,59 +9028,65 @@
           "runs": 1,
           "fails": 0,
           "warns": 1
+        },
+        {
+          "d": "11-30",
+          "runs": 1,
+          "fails": 0,
+          "warns": 1
         }
       ],
       "runsTotal": 202,
       "failRunsTotal": 3,
-      "lastAt": "2026-11-29 19:11:35"
+      "lastAt": "2026-11-30 12:33:42"
     }
   },
   "gates": {
-    "runAt": "2026-11-29 19:11:29",
+    "runAt": "2026-11-30 12:35:44",
     "allPass": true,
-    "scope": "complete",
-    "label": "全链快照（含部署与线上回验）",
+    "scope": "pre-deploy",
+    "label": "本轮发布前置快照（构建+门禁；部署与线上回验随链末补发上站）",
     "stages": [
       {
         "name": "visits",
         "pass": true,
-        "seconds": 2.6,
+        "seconds": 2.8,
         "note": ""
       },
       {
         "name": "export-data",
         "pass": true,
-        "seconds": 1.5,
+        "seconds": 1.8,
         "note": ""
       },
       {
         "name": "mask",
         "pass": true,
-        "seconds": 0.4,
+        "seconds": 0.6,
         "note": ""
       },
       {
         "name": "workbench",
         "pass": true,
-        "seconds": 0.7,
+        "seconds": 1.1,
         "note": ""
       },
       {
         "name": "unit_gate",
         "pass": true,
-        "seconds": 77.9,
+        "seconds": 74.9,
         "note": "npm test pass=1882 fail=0"
       },
       {
         "name": "build",
         "pass": true,
-        "seconds": 9.8,
+        "seconds": 12.4,
         "note": ""
       },
       {
         "name": "check_paths",
         "pass": true,
-        "seconds": 0.3,
+        "seconds": 0.4,
         "note": ""
       },
       {
@@ -9160,37 +9098,18 @@
       {
         "name": "mobile_gate",
         "pass": true,
-        "seconds": 23.2,
+        "seconds": 25.4,
         "note": ""
       },
       {
         "name": "smoke_gate",
         "pass": true,
-        "seconds": 33,
+        "seconds": 28.7,
         "note": ""
-      },
-      {
-        "name": "deploy",
-        "pass": true,
-        "seconds": 57.8,
-        "note": "拷贝回验 162 文件 repo≡dist（MD5）"
-      },
-      {
-        "name": "live_gate",
-        "pass": true,
-        "seconds": 342.1,
-        "note": "指纹+探针 data/rider-status.json 生效；11 页线上冒烟全过"
       }
     ]
   },
   "gatesHistory": [
-    {
-      "runAt": "2026-11-23 13:50:24",
-      "scope": "complete",
-      "allPass": true,
-      "totalSec": 843.6,
-      "fails": []
-    },
     {
       "runAt": "2026-11-23 16:04:55",
       "scope": "pre-deploy",
@@ -9392,6 +9311,13 @@
       "scope": "complete",
       "allPass": true,
       "totalSec": 549.4,
+      "fails": []
+    },
+    {
+      "runAt": "2026-11-30 12:35:44",
+      "scope": "pre-deploy",
+      "allPass": true,
+      "totalSec": 148.2,
       "fails": []
     }
   ],
@@ -10567,7 +10493,35 @@
     },
     {
       "date": "2026-11-29",
-      "at": "2026-11-29 11:11:36",
+      "at": "2026-11-29 21:48:01",
+      "score": 80,
+      "grade": "良",
+      "layers": [
+        {
+          "layer": "调度层",
+          "status": "WARN"
+        },
+        {
+          "layer": "部署层",
+          "status": "PASS"
+        },
+        {
+          "layer": "门禁层",
+          "status": "PASS"
+        },
+        {
+          "layer": "项目层",
+          "status": "WARN"
+        },
+        {
+          "layer": "渲染层",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-30",
+      "at": "2026-11-30 04:35:45",
       "score": 80,
       "grade": "良",
       "layers": [
@@ -10670,9 +10624,9 @@
     {
       "project": "通用运力监控",
       "since": "2026-11-18",
-      "dayCount": 12,
+      "dayCount": 13,
       "lastDataDate": "2026-11-18",
-      "lastSeenAt": "2026-11-29",
+      "lastSeenAt": "2026-11-30",
       "resolvedAt": null,
       "resolvedDataDate": null
     },
@@ -10688,9 +10642,9 @@
     {
       "project": "履约考核工程",
       "since": "2026-11-25",
-      "dayCount": 5,
+      "dayCount": 6,
       "lastDataDate": "2026-11-24",
-      "lastSeenAt": "2026-11-29",
+      "lastSeenAt": "2026-11-30",
       "resolvedAt": null,
       "resolvedDataDate": null
     }
@@ -10736,19 +10690,19 @@
     },
     "data": {
       "count": 17,
-      "totalKB": 2859.2,
+      "totalKB": 2867.8,
       "top": [
         {
           "name": "rider-detail.json",
-          "kb": 587.2
+          "kb": 590.3
         },
         {
           "name": "rider_base.json",
-          "kb": 586.5
+          "kb": 588.6
         },
         {
           "name": "rider-index.json",
-          "kb": 422.8
+          "kb": 425
         },
         {
           "name": "capacity-daily.json",
@@ -10756,7 +10710,7 @@
         },
         {
           "name": "workbench.json",
-          "kb": 339.9
+          "kb": 341.2
         },
         {
           "name": "rider-agreements.json",
@@ -10774,7 +10728,7 @@
     },
     "daily": {
       "count": 18,
-      "totalKB": 23634.5,
+      "totalKB": 23842.1,
       "top": [
         {
           "name": "daily/rider_daily_202608.json",
@@ -10806,7 +10760,7 @@
         },
         {
           "name": "daily/rider_daily_202611.json",
-          "kb": 1767
+          "kb": 1972.7
         }
       ]
     },
@@ -10847,13 +10801,15 @@
           "十、前端渲染层现状与可优化点（2026-11-03）",
           "十一、全链路性能优化（R-PERF 系列，2026-11-24）",
           "十二、问卷星直连取数（R-WJX-HTTP，2026-11-27）",
-          "十三、定时任务接线与登录态自愈（R-WJX-ENSURE / R-WB-WIRING，2026-11-27）"
+          "十三、定时任务接线与登录态自愈（R-WJX-ENSURE / R-WB-WIRING，2026-11-27）",
+          "十四、无变更快速通道下移与状态快照上站（R-STATUS-DEPLOY，2026-11-29）",
+          "十五、CatPaw 运行态依赖清零盘点（R-WB-CUT，2026-11-29）"
         ],
-        "chars": 26451,
+        "chars": 31369,
         "truncated": true,
-        "mtime": "2026-11-27"
+        "mtime": "2026-11-29"
       },
-      "staleDays": 2,
+      "staleDays": 1,
       "stale": null
     },
     {
@@ -10877,7 +10833,7 @@
         "truncated": false,
         "mtime": "2026-11-06"
       },
-      "staleDays": 23,
+      "staleDays": 24,
       "stale": null
     },
     {
@@ -10900,7 +10856,7 @@
         "truncated": false,
         "mtime": "2026-11-01"
       },
-      "staleDays": 28,
+      "staleDays": 29,
       "stale": null
     },
     {
@@ -10940,7 +10896,7 @@
         "truncated": true,
         "mtime": "2026-11-19"
       },
-      "staleDays": 10,
+      "staleDays": 11,
       "stale": null
     },
     {
@@ -10973,7 +10929,7 @@
         "truncated": true,
         "mtime": "2026-11-20"
       },
-      "staleDays": 9,
+      "staleDays": 10,
       "stale": null
     },
     {
@@ -10997,7 +10953,7 @@
         "truncated": false,
         "mtime": "2026-11-18"
       },
-      "staleDays": 11,
+      "staleDays": 12,
       "stale": null
     },
     {
@@ -11022,7 +10978,7 @@
         "truncated": true,
         "mtime": "2026-11-13"
       },
-      "staleDays": 16,
+      "staleDays": 17,
       "stale": null
     },
     {
@@ -11045,7 +11001,7 @@
         "truncated": true,
         "mtime": "2026-11-26"
       },
-      "staleDays": 3,
+      "staleDays": 4,
       "stale": null
     }
   ]
