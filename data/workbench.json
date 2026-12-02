@@ -1,6 +1,6 @@
 {
   "schemaVer": 1,
-  "generatedAt": "2026-12-02 02:33:13",
+  "generatedAt": "2026-12-02 04:03:02",
   "runDate": "2026-12-02",
   "tasks": [
     {
@@ -483,8 +483,8 @@
         "expectHour": 8,
         "doneToday": false,
         "expect": true,
-        "overdue": false,
-        "overdueText": ""
+        "overdue": true,
+        "overdueText": "今日应跑（每日 08:00 主跑 + 10:30 发布自愈）但尚无今日留痕"
       },
       "timer": {
         "state": "ok",
@@ -919,8 +919,8 @@
         "expectHour": 8,
         "doneToday": false,
         "expect": true,
-        "overdue": false,
-        "overdueText": ""
+        "overdue": true,
+        "overdueText": "今日应跑（每日 08:30 主跑 + 10:00 发布自愈（R695 运行态对齐：自动化 G_ndbjAhhr6_cS7hbbZpO rrule=BYHOUR=8;BYMINUTE=30；R694 错峰 12:30 只落登记未落运行态致双轨失联，按 R195/R694「运行态为准」收敛））但尚无今日留痕"
       },
       "timer": {
         "state": "ok",
@@ -1942,7 +1942,7 @@
         "trigger": "每小时整点（WorkBuddy 自动化承接；只读检查，不与 rider-detail-sync ：40 的部署链争锁）",
         "expect": true,
         "overdue": true,
-        "overdueText": "运行超时（距上次 185.6h）"
+        "overdueText": "运行超时（距上次 187.1h）"
       },
       "timer": null,
       "heal": {
@@ -2758,7 +2758,7 @@
         "trigger": "每 2 小时（FREQ=HOURLY;INTERVAL=2；2026-11-14 起桌面自动化承接）",
         "expect": true,
         "overdue": true,
-        "overdueText": "运行超时（距上次 122.5h）"
+        "overdueText": "运行超时（距上次 124h）"
       },
       "timer": {
         "state": "ok",
@@ -3309,8 +3309,8 @@
         "expectHour": 8,
         "doneToday": false,
         "expect": true,
-        "overdue": false,
-        "overdueText": ""
+        "overdue": true,
+        "overdueText": "今日应跑（每日 08:30）但尚无今日留痕"
       },
       "timer": {
         "state": "ok",
@@ -3510,8 +3510,8 @@
         "expectHour": 9,
         "doneToday": false,
         "expect": true,
-        "overdue": false,
-        "overdueText": ""
+        "overdue": true,
+        "overdueText": "今日应跑（每日 09:00（桌面自动化已接线：26QlsMcBVNQbpTX-wvdMA））但尚无今日留痕"
       },
       "timer": {
         "state": "ok",
@@ -4219,7 +4219,7 @@
       "layer": "调度层",
       "anchor": "sec-tasks",
       "status": "WARN",
-      "detail": "12/16 任务正常 · 4 逾期 · 近 30 天触发断档 55 天"
+      "detail": "8/16 任务正常 · 8 逾期 · 近 30 天触发断档 55 天"
     },
     {
       "layer": "部署层",
@@ -4231,13 +4231,13 @@
       "layer": "门禁层",
       "anchor": "sec-gates",
       "status": "PASS",
-      "detail": "上轮全链 12 段全过（2026-12-02 10:32:42）"
+      "detail": "本轮发布前置 10 段全过（2026-12-02 12:03:01）"
     },
     {
       "layer": "项目层",
       "anchor": "sec-fresh",
       "status": "WARN",
-      "detail": "2 项目 · 1 产物陈旧（超 26h） · 2 数据滞后（超 2 天），最新产出 0h 前"
+      "detail": "2 项目 · 1 产物陈旧（超 26h） · 2 数据滞后（超 2 天），最新产出 2h 前"
     },
     {
       "layer": "渲染层",
@@ -4256,7 +4256,7 @@
           "size": 411132
         }
       ],
-      "ageHours": 140,
+      "ageHours": 142,
       "stale": true,
       "staleThreshold": 26,
       "dataDate": "2026-11-18",
@@ -4298,7 +4298,7 @@
           "size": 4282
         }
       ],
-      "ageHours": 0,
+      "ageHours": 2,
       "stale": false,
       "staleThreshold": 26,
       "dataDate": "2026-11-24",
@@ -4563,7 +4563,7 @@
             }
           ]
         },
-        "ageH": 213,
+        "ageH": 215,
         "totalH": 887,
         "deltaH": 803,
         "gapH": 0
@@ -4617,7 +4617,7 @@
             }
           ]
         },
-        "ageH": 213,
+        "ageH": 215,
         "totalH": 84,
         "deltaH": 0,
         "gapH": 0
@@ -4671,7 +4671,7 @@
             }
           ]
         },
-        "ageH": 213,
+        "ageH": 215,
         "totalH": 84,
         "deltaH": 33,
         "gapH": 50
@@ -4725,7 +4725,7 @@
             }
           ]
         },
-        "ageH": 264,
+        "ageH": 265,
         "totalH": 51,
         "deltaH": -7,
         "gapH": 0
@@ -4779,7 +4779,7 @@
             }
           ]
         },
-        "ageH": 264,
+        "ageH": 265,
         "totalH": 58,
         "deltaH": 58,
         "gapH": 1
@@ -4833,7 +4833,7 @@
             }
           ]
         },
-        "ageH": 265,
+        "ageH": 267,
         "totalH": 0,
         "deltaH": 0,
         "gapH": 21
@@ -4887,7 +4887,7 @@
             }
           ]
         },
-        "ageH": 286,
+        "ageH": 288,
         "totalH": 0,
         "deltaH": -1,
         "gapH": 39
@@ -4941,7 +4941,7 @@
             }
           ]
         },
-        "ageH": 325,
+        "ageH": 327,
         "totalH": 1,
         "deltaH": 1,
         "gapH": 48
@@ -4995,7 +4995,7 @@
             }
           ]
         },
-        "ageH": 373,
+        "ageH": 375,
         "totalH": 0,
         "deltaH": 0,
         "gapH": 1
@@ -5049,7 +5049,7 @@
             }
           ]
         },
-        "ageH": 375,
+        "ageH": 376,
         "totalH": 0,
         "deltaH": -1,
         "gapH": 1
@@ -5103,7 +5103,7 @@
             }
           ]
         },
-        "ageH": 376,
+        "ageH": 377,
         "totalH": 1,
         "deltaH": 0,
         "gapH": 1
@@ -5157,7 +5157,7 @@
             }
           ]
         },
-        "ageH": 376,
+        "ageH": 378,
         "totalH": 1,
         "deltaH": 0,
         "gapH": 1
@@ -5211,7 +5211,7 @@
             }
           ]
         },
-        "ageH": 377,
+        "ageH": 379,
         "totalH": 1,
         "deltaH": 1,
         "gapH": 57
@@ -5265,7 +5265,7 @@
             }
           ]
         },
-        "ageH": 434,
+        "ageH": 436,
         "totalH": null,
         "deltaH": null,
         "gapH": 1
@@ -5319,7 +5319,7 @@
             }
           ]
         },
-        "ageH": 435,
+        "ageH": 436,
         "totalH": 0,
         "deltaH": 0,
         "gapH": 0
@@ -5373,7 +5373,7 @@
             }
           ]
         },
-        "ageH": 435,
+        "ageH": 436,
         "totalH": 0,
         "deltaH": 0,
         "gapH": 0
@@ -5427,7 +5427,7 @@
             }
           ]
         },
-        "ageH": 435,
+        "ageH": 437,
         "totalH": null,
         "deltaH": null,
         "gapH": 0
@@ -5481,7 +5481,7 @@
             }
           ]
         },
-        "ageH": 435,
+        "ageH": 437,
         "totalH": 0,
         "deltaH": 0,
         "gapH": 0
@@ -5535,7 +5535,7 @@
             }
           ]
         },
-        "ageH": 436,
+        "ageH": 437,
         "totalH": 0,
         "deltaH": -1,
         "gapH": 0
@@ -5589,7 +5589,7 @@
             }
           ]
         },
-        "ageH": 436,
+        "ageH": 437,
         "totalH": 1,
         "deltaH": 0,
         "gapH": 6
@@ -5643,7 +5643,7 @@
             }
           ]
         },
-        "ageH": 442,
+        "ageH": 443,
         "totalH": 1,
         "deltaH": 1,
         "gapH": 76
@@ -5697,7 +5697,7 @@
             }
           ]
         },
-        "ageH": 518,
+        "ageH": 519,
         "totalH": null,
         "deltaH": null,
         "gapH": 21
@@ -5751,7 +5751,7 @@
             }
           ]
         },
-        "ageH": 538,
+        "ageH": 540,
         "totalH": null,
         "deltaH": null,
         "gapH": 0
@@ -5805,7 +5805,7 @@
             }
           ]
         },
-        "ageH": 539,
+        "ageH": 540,
         "totalH": null,
         "deltaH": null,
         "gapH": 0
@@ -5859,7 +5859,7 @@
             }
           ]
         },
-        "ageH": 539,
+        "ageH": 540,
         "totalH": null,
         "deltaH": null,
         "gapH": 0
@@ -5913,7 +5913,7 @@
             }
           ]
         },
-        "ageH": 539,
+        "ageH": 541,
         "totalH": null,
         "deltaH": null,
         "gapH": 0
@@ -5967,7 +5967,7 @@
             }
           ]
         },
-        "ageH": 539,
+        "ageH": 541,
         "totalH": null,
         "deltaH": null,
         "gapH": 0
@@ -6021,7 +6021,7 @@
             }
           ]
         },
-        "ageH": 539,
+        "ageH": 541,
         "totalH": null,
         "deltaH": null,
         "gapH": 0
@@ -6075,7 +6075,7 @@
             }
           ]
         },
-        "ageH": 539,
+        "ageH": 541,
         "totalH": 0,
         "deltaH": -1,
         "gapH": 0
@@ -6129,7 +6129,7 @@
             }
           ]
         },
-        "ageH": 540,
+        "ageH": 541,
         "totalH": 1,
         "deltaH": 1,
         "gapH": 2
@@ -6183,7 +6183,7 @@
             }
           ]
         },
-        "ageH": 542,
+        "ageH": 543,
         "totalH": 0,
         "deltaH": 0,
         "gapH": 2
@@ -6237,7 +6237,7 @@
             }
           ]
         },
-        "ageH": 543,
+        "ageH": 545,
         "totalH": 0,
         "deltaH": 0,
         "gapH": 1
@@ -6291,7 +6291,7 @@
             }
           ]
         },
-        "ageH": 544,
+        "ageH": 546,
         "totalH": 0,
         "deltaH": -1,
         "gapH": 0
@@ -6345,7 +6345,7 @@
             }
           ]
         },
-        "ageH": 544,
+        "ageH": 546,
         "totalH": 1,
         "deltaH": 1,
         "gapH": 1
@@ -6399,7 +6399,7 @@
             }
           ]
         },
-        "ageH": 545,
+        "ageH": 547,
         "totalH": 0,
         "deltaH": 0,
         "gapH": 2
@@ -6453,7 +6453,7 @@
             }
           ]
         },
-        "ageH": 547,
+        "ageH": 549,
         "totalH": 0,
         "deltaH": 0,
         "gapH": 0
@@ -6507,7 +6507,7 @@
             }
           ]
         },
-        "ageH": 547,
+        "ageH": 549,
         "totalH": 0,
         "deltaH": 0,
         "gapH": 0
@@ -6561,7 +6561,7 @@
             }
           ]
         },
-        "ageH": 547,
+        "ageH": 549,
         "totalH": 0,
         "deltaH": -1,
         "gapH": 0
@@ -6615,7 +6615,7 @@
             }
           ]
         },
-        "ageH": 548,
+        "ageH": 549,
         "totalH": 1,
         "deltaH": 1,
         "gapH": 1
@@ -6669,7 +6669,7 @@
             }
           ]
         },
-        "ageH": 549,
+        "ageH": 550,
         "totalH": 0,
         "deltaH": null,
         "gapH": null
@@ -7922,241 +7922,241 @@
         "name": "r553-rup-first-run",
         "pct": 80,
         "sev": "",
-        "ageH": 549
+        "ageH": 550
       },
       {
         "name": "r554-archmode-agentroles",
         "pct": 80,
         "sev": "",
-        "ageH": 548
+        "ageH": 549
       },
       {
         "name": "r555-third-orchestrated",
         "pct": 80,
         "sev": "",
-        "ageH": 547
+        "ageH": 549
       },
       {
         "name": "r556-legacy-and-xsp",
         "pct": 40,
         "sev": "",
-        "ageH": 547
+        "ageH": 549
       },
       {
         "name": "r557-plan-closeout",
         "pct": 40,
         "sev": "",
-        "ageH": 547
+        "ageH": 549
       },
       {
         "name": "r558-b1-capacity-resume",
         "pct": 40,
         "sev": "",
-        "ageH": 545
+        "ageH": 547
       },
       {
         "name": "r559-alert-history",
         "pct": 80,
         "sev": "",
-        "ageH": 544
+        "ageH": 546
       },
       {
         "name": "r560-lib-readme-roster",
         "pct": 40,
         "sev": "",
-        "ageH": 544
+        "ageH": 546
       },
       {
         "name": "r561-patrol-trace-wiring",
         "pct": 40,
         "sev": "",
-        "ageH": 543
+        "ageH": 545
       },
       {
         "name": "r562-monitor-aggregate-wiring",
         "pct": 40,
         "sev": "",
-        "ageH": 542
+        "ageH": 543
       },
       {
         "name": "r563-audit-regression-lock",
         "pct": 80,
         "sev": "",
-        "ageH": 540
+        "ageH": 541
       },
       {
         "name": "r564-pull-trace-wiring",
         "pct": 80,
         "sev": "",
-        "ageH": 539
+        "ageH": 541
       },
       {
         "name": "r565-visual-patrol",
         "pct": 20,
         "sev": "",
-        "ageH": 539
+        "ageH": 541
       },
       {
         "name": "r566-dark-patrol",
         "pct": 20,
         "sev": "",
-        "ageH": 539
+        "ageH": 541
       },
       {
         "name": "r567-remaining-pages-patrol",
         "pct": 20,
         "sev": "",
-        "ageH": 539
+        "ageH": 541
       },
       {
         "name": "r568-audit-trace-surface",
         "pct": 20,
         "sev": "",
-        "ageH": 539
+        "ageH": 540
       },
       {
         "name": "r569-heal-intent-exempt",
         "pct": 20,
         "sev": "",
-        "ageH": 539
+        "ageH": 540
       },
       {
         "name": "r570-pending-card-exempt",
         "pct": 20,
         "sev": "",
-        "ageH": 538
+        "ageH": 540
       },
       {
         "name": "r571-style-unify",
         "pct": 20,
         "sev": "",
-        "ageH": 518
+        "ageH": 519
       },
       {
         "name": "r584-monitor-heartbeat",
         "pct": 80,
         "sev": "",
-        "ageH": 442
+        "ageH": 443
       },
       {
         "name": "r585-heal-trace",
         "pct": 80,
         "sev": "",
-        "ageH": 436
+        "ageH": 437
       },
       {
         "name": "r586-orchestration-promote",
         "pct": 40,
         "sev": "",
-        "ageH": 436
+        "ageH": 437
       },
       {
         "name": "r587-metrics-struct",
         "pct": 60,
         "sev": "",
-        "ageH": 435
+        "ageH": 437
       },
       {
         "name": "r588-prose-cleanup",
         "pct": 20,
         "sev": "",
-        "ageH": 435
+        "ageH": 437
       },
       {
         "name": "r589-prompt-guard",
         "pct": 80,
         "sev": "",
-        "ageH": 435
+        "ageH": 436
       },
       {
         "name": "r590-note-label",
         "pct": 20,
         "sev": "",
-        "ageH": 435
+        "ageH": 436
       },
       {
         "name": "r591-trace-guard",
         "pct": 20,
         "sev": "",
-        "ageH": 434
+        "ageH": 436
       },
       {
         "name": "r632-teamflow-optimize",
         "pct": 100,
         "sev": "done",
-        "ageH": 377
+        "ageH": 379
       },
       {
         "name": "r644-teamflow-p2",
         "pct": 80,
         "sev": "done",
-        "ageH": 376
+        "ageH": 378
       },
       {
         "name": "r645-teamflow-p2b",
         "pct": 80,
         "sev": "done",
-        "ageH": 376
+        "ageH": 377
       },
       {
         "name": "r646-teamflow-p2c",
         "pct": 80,
         "sev": "done",
-        "ageH": 375
+        "ageH": 376
       },
       {
         "name": "r647-legacy-exempt",
         "pct": 80,
         "sev": "done",
-        "ageH": 373
+        "ageH": 375
       },
       {
         "name": "r676-ux-checkup-reports",
         "pct": 0,
         "sev": "",
-        "ageH": 325
+        "ageH": 327
       },
       {
         "name": "r722-theme",
         "pct": 0,
         "sev": "",
-        "ageH": 286
+        "ageH": 288
       },
       {
         "name": "r705-negdrill",
         "pct": 0,
         "sev": "",
-        "ageH": 265
+        "ageH": 267
       },
       {
         "name": "r683-kaohe-monthly-ux",
         "pct": 100,
         "sev": "done",
-        "ageH": 264
+        "ageH": 265
       },
       {
         "name": "r684-kaohe-module-data",
         "pct": 100,
         "sev": "done",
-        "ageH": 264
+        "ageH": 265
       },
       {
         "name": "r716-orch",
         "pct": 100,
         "sev": "done",
-        "ageH": 213
+        "ageH": 215
       },
       {
         "name": "r718-orch",
         "pct": 100,
         "sev": "done",
-        "ageH": 213
+        "ageH": 215
       },
       {
         "name": "20261017-efficiency-naming",
         "pct": 100,
         "sev": "done",
-        "ageH": 213
+        "ageH": 215
       }
     ],
     "stall": {
@@ -8181,111 +8181,111 @@
     "legacyWarn": [
       {
         "name": "r591-trace-guard",
-        "ageH": 434
+        "ageH": 436
       },
       {
         "name": "r590-note-label",
-        "ageH": 435
+        "ageH": 436
       },
       {
         "name": "r589-prompt-guard",
-        "ageH": 435
+        "ageH": 436
       },
       {
         "name": "r588-prose-cleanup",
-        "ageH": 435
+        "ageH": 437
       },
       {
         "name": "r587-metrics-struct",
-        "ageH": 435
+        "ageH": 437
       },
       {
         "name": "r586-orchestration-promote",
-        "ageH": 436
+        "ageH": 437
       },
       {
         "name": "r585-heal-trace",
-        "ageH": 436
+        "ageH": 437
       },
       {
         "name": "r584-monitor-heartbeat",
-        "ageH": 442
+        "ageH": 443
       },
       {
         "name": "r571-style-unify",
-        "ageH": 518
+        "ageH": 519
       },
       {
         "name": "r570-pending-card-exempt",
-        "ageH": 538
-      },
-      {
-        "name": "r569-heal-intent-exempt",
-        "ageH": 539
-      },
-      {
-        "name": "r568-audit-trace-surface",
-        "ageH": 539
-      },
-      {
-        "name": "r567-remaining-pages-patrol",
-        "ageH": 539
-      },
-      {
-        "name": "r566-dark-patrol",
-        "ageH": 539
-      },
-      {
-        "name": "r565-visual-patrol",
-        "ageH": 539
-      },
-      {
-        "name": "r564-pull-trace-wiring",
-        "ageH": 539
-      },
-      {
-        "name": "r563-audit-regression-lock",
         "ageH": 540
       },
       {
-        "name": "r562-monitor-aggregate-wiring",
-        "ageH": 542
+        "name": "r569-heal-intent-exempt",
+        "ageH": 540
       },
       {
-        "name": "r561-patrol-trace-wiring",
+        "name": "r568-audit-trace-surface",
+        "ageH": 540
+      },
+      {
+        "name": "r567-remaining-pages-patrol",
+        "ageH": 541
+      },
+      {
+        "name": "r566-dark-patrol",
+        "ageH": 541
+      },
+      {
+        "name": "r565-visual-patrol",
+        "ageH": 541
+      },
+      {
+        "name": "r564-pull-trace-wiring",
+        "ageH": 541
+      },
+      {
+        "name": "r563-audit-regression-lock",
+        "ageH": 541
+      },
+      {
+        "name": "r562-monitor-aggregate-wiring",
         "ageH": 543
       },
       {
-        "name": "r560-lib-readme-roster",
-        "ageH": 544
-      },
-      {
-        "name": "r559-alert-history",
-        "ageH": 544
-      },
-      {
-        "name": "r558-b1-capacity-resume",
+        "name": "r561-patrol-trace-wiring",
         "ageH": 545
       },
       {
-        "name": "r557-plan-closeout",
+        "name": "r560-lib-readme-roster",
+        "ageH": 546
+      },
+      {
+        "name": "r559-alert-history",
+        "ageH": 546
+      },
+      {
+        "name": "r558-b1-capacity-resume",
         "ageH": 547
+      },
+      {
+        "name": "r557-plan-closeout",
+        "ageH": 549
       },
       {
         "name": "r556-legacy-and-xsp",
-        "ageH": 547
+        "ageH": 549
       },
       {
         "name": "r555-third-orchestrated",
-        "ageH": 547
+        "ageH": 549
       },
       {
         "name": "r554-archmode-agentroles",
-        "ageH": 548
+        "ageH": 549
       },
       {
         "name": "r553-rup-first-run",
-        "ageH": 549
+        "ageH": 550
       }
     ]
   },
@@ -8297,17 +8297,37 @@
     },
     {
       "level": "WARN",
+      "text": "应跑未跑：新商评考核周报 —— 今日应跑（每日 08:00 主跑 + 10:30 发布自愈）但尚无今日留痕，需在对应自动化重跑并留痕",
+      "anchor": "sec-tasks"
+    },
+    {
+      "level": "WARN",
+      "text": "应跑未跑：通用运力监控每日刷新 —— 今日应跑（每日 08:30 主跑 + 10:00 发布自愈（R695 运行态对齐：自动化 G_ndbjAhhr6_cS7hbbZpO rrule=BYHOUR=8;BYMINUTE=30；R694 错峰 12:30 只落登记未落运行态致双轨失联，按 R195/R694「运行态为准」收敛））但尚无今日留痕，可用 run_task.ps1 -Auto 自愈",
+      "anchor": "sec-tasks"
+    },
+    {
+      "level": "WARN",
       "text": "应跑未跑：骑手答卷扫码确认取数（人工确认窗 + 超时跳过） —— 今日应跑（每日 19:30（WorkBuddy 自动化承接；到点检测问卷星登录态，已登录则取数落本地 xlsx，未登录由 WorkBuddy 会话提醒+等待至 20:00，超时跳过不阻断））但无任何留痕，可用 run_task.ps1 -Auto 自愈",
       "anchor": "sec-tasks"
     },
     {
       "level": "WARN",
-      "text": "应跑未跑：骑手看板数据状态检查 —— 运行超时（距上次 185.6h），可用 run_task.ps1 -Auto 自愈",
+      "text": "应跑未跑：骑手看板数据状态检查 —— 运行超时（距上次 187.1h），可用 run_task.ps1 -Auto 自愈",
       "anchor": "sec-tasks"
     },
     {
       "level": "WARN",
-      "text": "应跑未跑：监控大盘聚合与告警推送 —— 运行超时（距上次 122.5h），需在对应自动化重跑并留痕",
+      "text": "应跑未跑：监控大盘聚合与告警推送 —— 运行超时（距上次 124h），需在对应自动化重跑并留痕",
+      "anchor": "sec-tasks"
+    },
+    {
+      "level": "WARN",
+      "text": "应跑未跑：运力监控日更 —— 今日应跑（每日 08:30）但尚无今日留痕，需在对应自动化重跑并留痕",
+      "anchor": "sec-tasks"
+    },
+    {
+      "level": "WARN",
+      "text": "应跑未跑：Agent 平台每日巡检（DAG daily-patrol） —— 今日应跑（每日 09:00（桌面自动化已接线：26QlsMcBVNQbpTX-wvdMA））但尚无今日留痕，可用 run_task.ps1 -Auto 自愈",
       "anchor": "sec-tasks"
     },
     {
@@ -8322,7 +8342,7 @@
     },
     {
       "level": "WARN",
-      "text": "产物陈旧：通用运力监控（140h 未更新，阈值 26h）",
+      "text": "产物陈旧：通用运力监控（142h 未更新，阈值 26h）",
       "anchor": "sec-fresh"
     },
     {
@@ -8528,8 +8548,8 @@
       "mode": "mpa",
       "target": "多页站点 + assets/data",
       "last": {
-        "hash": "6ee20b86",
-        "at": "2026-12-02T10:26:07+08:00",
+        "hash": "c724d0c6",
+        "at": "2026-12-02T10:33:21+08:00",
         "msg": "Deploy: 主看板中心构建发布"
       }
     },
@@ -8985,21 +9005,21 @@
     }
   },
   "gates": {
-    "runAt": "2026-12-02 10:32:42",
+    "runAt": "2026-12-02 12:03:01",
     "allPass": true,
-    "scope": "complete",
-    "label": "全链快照（含部署与线上回验）",
+    "scope": "pre-deploy",
+    "label": "本轮发布前置快照（构建+门禁；部署与线上回验随链末补发上站）",
     "stages": [
       {
         "name": "visits",
         "pass": true,
-        "seconds": 4.2,
+        "seconds": 4.3,
         "note": ""
       },
       {
         "name": "export-data",
         "pass": true,
-        "seconds": 3.8,
+        "seconds": 2.7,
         "note": ""
       },
       {
@@ -9011,19 +9031,19 @@
       {
         "name": "workbench",
         "pass": true,
-        "seconds": 8.4,
+        "seconds": 1.3,
         "note": ""
       },
       {
         "name": "unit_gate",
         "pass": true,
-        "seconds": 113.6,
+        "seconds": 111.1,
         "note": "npm test pass=1884 fail=0"
       },
       {
         "name": "build",
         "pass": true,
-        "seconds": 28.5,
+        "seconds": 18.6,
         "note": ""
       },
       {
@@ -9041,37 +9061,18 @@
       {
         "name": "mobile_gate",
         "pass": true,
-        "seconds": 39.7,
+        "seconds": 37.3,
         "note": ""
       },
       {
         "name": "smoke_gate",
         "pass": true,
-        "seconds": 43.2,
+        "seconds": 79.2,
         "note": ""
-      },
-      {
-        "name": "deploy",
-        "pass": true,
-        "seconds": 52.8,
-        "note": "拷贝回验 164 文件 repo≡dist（MD5）"
-      },
-      {
-        "name": "live_gate",
-        "pass": true,
-        "seconds": 360.6,
-        "note": "指纹+探针 data/rider-status.json 生效；11 页线上冒烟全过"
       }
     ]
   },
   "gatesHistory": [
-    {
-      "runAt": "2026-11-23 19:18:51",
-      "scope": "complete",
-      "allPass": true,
-      "totalSec": 306.7,
-      "fails": []
-    },
     {
       "runAt": "2026-11-24 22:00:36",
       "scope": "pre-deploy",
@@ -9273,6 +9274,13 @@
       "scope": "complete",
       "allPass": true,
       "totalSec": 656.7,
+      "fails": []
+    },
+    {
+      "runAt": "2026-12-02 12:03:01",
+      "scope": "pre-deploy",
+      "allPass": true,
+      "totalSec": 256.4,
       "fails": []
     }
   ],
@@ -10577,7 +10585,7 @@
     },
     {
       "date": "2026-12-02",
-      "at": "2026-12-02 02:33:13",
+      "at": "2026-12-02 04:03:02",
       "score": 80,
       "grade": "良",
       "layers": [
@@ -10746,19 +10754,19 @@
     },
     "data": {
       "count": 17,
-      "totalKB": 2910.9,
+      "totalKB": 2911.3,
       "top": [
         {
           "name": "rider-detail.json",
-          "kb": 609
+          "kb": 609.3
         },
         {
           "name": "rider_base.json",
-          "kb": 591.8
+          "kb": 593.1
         },
         {
           "name": "rider-index.json",
-          "kb": 438.4
+          "kb": 438.6
         },
         {
           "name": "capacity-daily.json",
@@ -10766,11 +10774,11 @@
         },
         {
           "name": "workbench.json",
-          "kb": 343.3
+          "kb": 341.6
         },
         {
           "name": "rider-agreements.json",
-          "kb": 166.9
+          "kb": 167.2
         },
         {
           "name": "assessment/oct.json",
@@ -10784,7 +10792,7 @@
     },
     "daily": {
       "count": 20,
-      "totalKB": 23941,
+      "totalKB": 23977.4,
       "top": [
         {
           "name": "daily/rider_daily_202608.json",
