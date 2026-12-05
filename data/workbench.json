@@ -1,6 +1,6 @@
 {
   "schemaVer": 1,
-  "generatedAt": "2026-12-05 17:08:05",
+  "generatedAt": "2026-12-05 21:43:54",
   "runDate": "2026-12-05",
   "tasks": [
     {
@@ -1901,7 +1901,11 @@
       "monitor": {
         "cadence": "daily",
         "trigger": "每日 19:30（WorkBuddy 自动化承接；到点检测问卷星登录态，已登录则取数落本地 xlsx，未登录由 WorkBuddy 会话提醒+等待至 20:00，超时跳过不阻断）",
-        "expect": true
+        "expectHour": null,
+        "doneToday": false,
+        "expect": true,
+        "overdue": true,
+        "overdueText": "今日应跑（每日 19:30（WorkBuddy 自动化承接；到点检测问卷星登录态，已登录则取数落本地 xlsx，未登录由 WorkBuddy 会话提醒+等待至 20:00，超时跳过不阻断））但无任何留痕"
       },
       "timer": null,
       "heal": {
@@ -1938,7 +1942,7 @@
         "trigger": "每小时整点（WorkBuddy 自动化承接；只读检查，不与 rider-detail-sync ：40 的部署链争锁）",
         "expect": true,
         "overdue": true,
-        "overdueText": "运行超时（距上次 272.2h）"
+        "overdueText": "运行超时（距上次 276.8h）"
       },
       "timer": null,
       "heal": {
@@ -2754,7 +2758,7 @@
         "trigger": "每 2 小时（FREQ=HOURLY;INTERVAL=2；2026-11-14 起桌面自动化承接）",
         "expect": true,
         "overdue": true,
-        "overdueText": "运行超时（距上次 17.1h）"
+        "overdueText": "运行超时（距上次 21.7h）"
       },
       "timer": {
         "state": "ok",
@@ -4268,7 +4272,7 @@
       "layer": "调度层",
       "anchor": "sec-tasks",
       "status": "WARN",
-      "detail": "14/16 任务正常 · 2 逾期 · 近 30 天触发断档 68 天"
+      "detail": "13/16 任务正常 · 3 逾期 · 近 30 天触发断档 68 天"
     },
     {
       "layer": "部署层",
@@ -4286,7 +4290,7 @@
       "layer": "项目层",
       "anchor": "sec-fresh",
       "status": "WARN",
-      "detail": "2 项目 · 1 产物陈旧（超 26h） · 2 数据滞后（超 2 天），最新产出 9h 前"
+      "detail": "2 项目 · 1 产物陈旧（超 26h） · 2 数据滞后（超 2 天），最新产出 13h 前"
     },
     {
       "layer": "渲染层",
@@ -4305,7 +4309,7 @@
           "size": 411132
         }
       ],
-      "ageHours": 227,
+      "ageHours": 232,
       "stale": true,
       "staleThreshold": 26,
       "dataDate": "2026-11-18",
@@ -4347,7 +4351,7 @@
           "size": 4282
         }
       ],
-      "ageHours": 9,
+      "ageHours": 13,
       "stale": false,
       "staleThreshold": 26,
       "dataDate": "2026-11-24",
@@ -4612,7 +4616,7 @@
             }
           ]
         },
-        "ageH": 300,
+        "ageH": 305,
         "totalH": 887,
         "deltaH": 803,
         "gapH": 0
@@ -4666,7 +4670,7 @@
             }
           ]
         },
-        "ageH": 300,
+        "ageH": 305,
         "totalH": 84,
         "deltaH": 0,
         "gapH": 0
@@ -4720,7 +4724,7 @@
             }
           ]
         },
-        "ageH": 300,
+        "ageH": 305,
         "totalH": 84,
         "deltaH": 33,
         "gapH": 50
@@ -4774,7 +4778,7 @@
             }
           ]
         },
-        "ageH": 350,
+        "ageH": 355,
         "totalH": 51,
         "deltaH": -7,
         "gapH": 0
@@ -4828,7 +4832,7 @@
             }
           ]
         },
-        "ageH": 350,
+        "ageH": 355,
         "totalH": 58,
         "deltaH": 58,
         "gapH": 1
@@ -4882,7 +4886,7 @@
             }
           ]
         },
-        "ageH": 352,
+        "ageH": 356,
         "totalH": 0,
         "deltaH": 0,
         "gapH": 21
@@ -4936,7 +4940,7 @@
             }
           ]
         },
-        "ageH": 373,
+        "ageH": 377,
         "totalH": 0,
         "deltaH": -1,
         "gapH": 39
@@ -4990,7 +4994,7 @@
             }
           ]
         },
-        "ageH": 412,
+        "ageH": 417,
         "totalH": 1,
         "deltaH": 1,
         "gapH": 48
@@ -5044,7 +5048,7 @@
             }
           ]
         },
-        "ageH": 460,
+        "ageH": 464,
         "totalH": 0,
         "deltaH": 0,
         "gapH": 1
@@ -5098,7 +5102,7 @@
             }
           ]
         },
-        "ageH": 461,
+        "ageH": 466,
         "totalH": 0,
         "deltaH": -1,
         "gapH": 1
@@ -5152,7 +5156,7 @@
             }
           ]
         },
-        "ageH": 462,
+        "ageH": 467,
         "totalH": 1,
         "deltaH": 0,
         "gapH": 1
@@ -5206,7 +5210,7 @@
             }
           ]
         },
-        "ageH": 463,
+        "ageH": 468,
         "totalH": 1,
         "deltaH": 0,
         "gapH": 1
@@ -5260,7 +5264,7 @@
             }
           ]
         },
-        "ageH": 464,
+        "ageH": 469,
         "totalH": 1,
         "deltaH": 1,
         "gapH": 57
@@ -5314,7 +5318,7 @@
             }
           ]
         },
-        "ageH": 521,
+        "ageH": 525,
         "totalH": null,
         "deltaH": null,
         "gapH": 1
@@ -5368,7 +5372,7 @@
             }
           ]
         },
-        "ageH": 521,
+        "ageH": 526,
         "totalH": 0,
         "deltaH": 0,
         "gapH": 0
@@ -5422,7 +5426,7 @@
             }
           ]
         },
-        "ageH": 521,
+        "ageH": 526,
         "totalH": 0,
         "deltaH": 0,
         "gapH": 0
@@ -5476,7 +5480,7 @@
             }
           ]
         },
-        "ageH": 522,
+        "ageH": 526,
         "totalH": null,
         "deltaH": null,
         "gapH": 0
@@ -5530,7 +5534,7 @@
             }
           ]
         },
-        "ageH": 522,
+        "ageH": 527,
         "totalH": 0,
         "deltaH": 0,
         "gapH": 0
@@ -5584,7 +5588,7 @@
             }
           ]
         },
-        "ageH": 522,
+        "ageH": 527,
         "totalH": 0,
         "deltaH": -1,
         "gapH": 0
@@ -5638,7 +5642,7 @@
             }
           ]
         },
-        "ageH": 522,
+        "ageH": 527,
         "totalH": 1,
         "deltaH": 0,
         "gapH": 6
@@ -5692,7 +5696,7 @@
             }
           ]
         },
-        "ageH": 528,
+        "ageH": 533,
         "totalH": 1,
         "deltaH": 1,
         "gapH": 76
@@ -5746,7 +5750,7 @@
             }
           ]
         },
-        "ageH": 604,
+        "ageH": 609,
         "totalH": null,
         "deltaH": null,
         "gapH": 21
@@ -5800,7 +5804,7 @@
             }
           ]
         },
-        "ageH": 625,
+        "ageH": 630,
         "totalH": null,
         "deltaH": null,
         "gapH": 0
@@ -5854,7 +5858,7 @@
             }
           ]
         },
-        "ageH": 625,
+        "ageH": 630,
         "totalH": null,
         "deltaH": null,
         "gapH": 0
@@ -5908,7 +5912,7 @@
             }
           ]
         },
-        "ageH": 625,
+        "ageH": 630,
         "totalH": null,
         "deltaH": null,
         "gapH": 0
@@ -5962,7 +5966,7 @@
             }
           ]
         },
-        "ageH": 626,
+        "ageH": 630,
         "totalH": null,
         "deltaH": null,
         "gapH": 0
@@ -6016,7 +6020,7 @@
             }
           ]
         },
-        "ageH": 626,
+        "ageH": 630,
         "totalH": null,
         "deltaH": null,
         "gapH": 0
@@ -6070,7 +6074,7 @@
             }
           ]
         },
-        "ageH": 626,
+        "ageH": 630,
         "totalH": null,
         "deltaH": null,
         "gapH": 0
@@ -6124,7 +6128,7 @@
             }
           ]
         },
-        "ageH": 626,
+        "ageH": 631,
         "totalH": 0,
         "deltaH": -1,
         "gapH": 0
@@ -6178,7 +6182,7 @@
             }
           ]
         },
-        "ageH": 626,
+        "ageH": 631,
         "totalH": 1,
         "deltaH": 1,
         "gapH": 2
@@ -6232,7 +6236,7 @@
             }
           ]
         },
-        "ageH": 628,
+        "ageH": 633,
         "totalH": 0,
         "deltaH": 0,
         "gapH": 2
@@ -6286,7 +6290,7 @@
             }
           ]
         },
-        "ageH": 630,
+        "ageH": 635,
         "totalH": 0,
         "deltaH": 0,
         "gapH": 1
@@ -6340,7 +6344,7 @@
             }
           ]
         },
-        "ageH": 631,
+        "ageH": 635,
         "totalH": 0,
         "deltaH": -1,
         "gapH": 0
@@ -6394,7 +6398,7 @@
             }
           ]
         },
-        "ageH": 631,
+        "ageH": 636,
         "totalH": 1,
         "deltaH": 1,
         "gapH": 1
@@ -6448,7 +6452,7 @@
             }
           ]
         },
-        "ageH": 632,
+        "ageH": 637,
         "totalH": 0,
         "deltaH": 0,
         "gapH": 2
@@ -6502,7 +6506,7 @@
             }
           ]
         },
-        "ageH": 634,
+        "ageH": 638,
         "totalH": 0,
         "deltaH": 0,
         "gapH": 0
@@ -6556,7 +6560,7 @@
             }
           ]
         },
-        "ageH": 634,
+        "ageH": 638,
         "totalH": 0,
         "deltaH": 0,
         "gapH": 0
@@ -6610,7 +6614,7 @@
             }
           ]
         },
-        "ageH": 634,
+        "ageH": 639,
         "totalH": 0,
         "deltaH": -1,
         "gapH": 0
@@ -6664,7 +6668,7 @@
             }
           ]
         },
-        "ageH": 634,
+        "ageH": 639,
         "totalH": 1,
         "deltaH": 1,
         "gapH": 1
@@ -6718,7 +6722,7 @@
             }
           ]
         },
-        "ageH": 635,
+        "ageH": 640,
         "totalH": 0,
         "deltaH": null,
         "gapH": null
@@ -7971,241 +7975,241 @@
         "name": "r553-rup-first-run",
         "pct": 80,
         "sev": "",
-        "ageH": 635
+        "ageH": 640
       },
       {
         "name": "r554-archmode-agentroles",
         "pct": 80,
         "sev": "",
-        "ageH": 634
+        "ageH": 639
       },
       {
         "name": "r555-third-orchestrated",
         "pct": 80,
         "sev": "",
-        "ageH": 634
+        "ageH": 639
       },
       {
         "name": "r556-legacy-and-xsp",
         "pct": 40,
         "sev": "",
-        "ageH": 634
+        "ageH": 638
       },
       {
         "name": "r557-plan-closeout",
         "pct": 40,
         "sev": "",
-        "ageH": 634
+        "ageH": 638
       },
       {
         "name": "r558-b1-capacity-resume",
         "pct": 40,
         "sev": "",
-        "ageH": 632
+        "ageH": 637
       },
       {
         "name": "r559-alert-history",
         "pct": 80,
         "sev": "",
-        "ageH": 631
+        "ageH": 636
       },
       {
         "name": "r560-lib-readme-roster",
         "pct": 40,
         "sev": "",
-        "ageH": 631
+        "ageH": 635
       },
       {
         "name": "r561-patrol-trace-wiring",
         "pct": 40,
         "sev": "",
-        "ageH": 630
+        "ageH": 635
       },
       {
         "name": "r562-monitor-aggregate-wiring",
         "pct": 40,
         "sev": "",
-        "ageH": 628
+        "ageH": 633
       },
       {
         "name": "r563-audit-regression-lock",
         "pct": 80,
         "sev": "",
-        "ageH": 626
+        "ageH": 631
       },
       {
         "name": "r564-pull-trace-wiring",
         "pct": 80,
         "sev": "",
-        "ageH": 626
+        "ageH": 631
       },
       {
         "name": "r565-visual-patrol",
         "pct": 20,
         "sev": "",
-        "ageH": 626
+        "ageH": 630
       },
       {
         "name": "r566-dark-patrol",
         "pct": 20,
         "sev": "",
-        "ageH": 626
+        "ageH": 630
       },
       {
         "name": "r567-remaining-pages-patrol",
         "pct": 20,
         "sev": "",
-        "ageH": 626
+        "ageH": 630
       },
       {
         "name": "r568-audit-trace-surface",
         "pct": 20,
         "sev": "",
-        "ageH": 625
+        "ageH": 630
       },
       {
         "name": "r569-heal-intent-exempt",
         "pct": 20,
         "sev": "",
-        "ageH": 625
+        "ageH": 630
       },
       {
         "name": "r570-pending-card-exempt",
         "pct": 20,
         "sev": "",
-        "ageH": 625
+        "ageH": 630
       },
       {
         "name": "r571-style-unify",
         "pct": 20,
         "sev": "",
-        "ageH": 604
+        "ageH": 609
       },
       {
         "name": "r584-monitor-heartbeat",
         "pct": 80,
         "sev": "",
-        "ageH": 528
+        "ageH": 533
       },
       {
         "name": "r585-heal-trace",
         "pct": 80,
         "sev": "",
-        "ageH": 522
+        "ageH": 527
       },
       {
         "name": "r586-orchestration-promote",
         "pct": 40,
         "sev": "",
-        "ageH": 522
+        "ageH": 527
       },
       {
         "name": "r587-metrics-struct",
         "pct": 60,
         "sev": "",
-        "ageH": 522
+        "ageH": 527
       },
       {
         "name": "r588-prose-cleanup",
         "pct": 20,
         "sev": "",
-        "ageH": 522
+        "ageH": 526
       },
       {
         "name": "r589-prompt-guard",
         "pct": 80,
         "sev": "",
-        "ageH": 521
+        "ageH": 526
       },
       {
         "name": "r590-note-label",
         "pct": 20,
         "sev": "",
-        "ageH": 521
+        "ageH": 526
       },
       {
         "name": "r591-trace-guard",
         "pct": 20,
         "sev": "",
-        "ageH": 521
+        "ageH": 525
       },
       {
         "name": "r632-teamflow-optimize",
         "pct": 100,
         "sev": "done",
-        "ageH": 464
+        "ageH": 469
       },
       {
         "name": "r644-teamflow-p2",
         "pct": 80,
         "sev": "done",
-        "ageH": 463
+        "ageH": 468
       },
       {
         "name": "r645-teamflow-p2b",
         "pct": 80,
         "sev": "done",
-        "ageH": 462
+        "ageH": 467
       },
       {
         "name": "r646-teamflow-p2c",
         "pct": 80,
         "sev": "done",
-        "ageH": 461
+        "ageH": 466
       },
       {
         "name": "r647-legacy-exempt",
         "pct": 80,
         "sev": "done",
-        "ageH": 460
+        "ageH": 464
       },
       {
         "name": "r676-ux-checkup-reports",
         "pct": 0,
         "sev": "",
-        "ageH": 412
+        "ageH": 417
       },
       {
         "name": "r722-theme",
         "pct": 0,
         "sev": "",
-        "ageH": 373
+        "ageH": 377
       },
       {
         "name": "r705-negdrill",
         "pct": 0,
         "sev": "",
-        "ageH": 352
+        "ageH": 356
       },
       {
         "name": "r683-kaohe-monthly-ux",
         "pct": 100,
         "sev": "done",
-        "ageH": 350
+        "ageH": 355
       },
       {
         "name": "r684-kaohe-module-data",
         "pct": 100,
         "sev": "done",
-        "ageH": 350
+        "ageH": 355
       },
       {
         "name": "r716-orch",
         "pct": 100,
         "sev": "done",
-        "ageH": 300
+        "ageH": 305
       },
       {
         "name": "r718-orch",
         "pct": 100,
         "sev": "done",
-        "ageH": 300
+        "ageH": 305
       },
       {
         "name": "20261017-efficiency-naming",
         "pct": 100,
         "sev": "done",
-        "ageH": 300
+        "ageH": 305
       }
     ],
     "stall": {
@@ -8230,123 +8234,128 @@
     "legacyWarn": [
       {
         "name": "r591-trace-guard",
-        "ageH": 521
+        "ageH": 525
       },
       {
         "name": "r590-note-label",
-        "ageH": 521
+        "ageH": 526
       },
       {
         "name": "r589-prompt-guard",
-        "ageH": 521
+        "ageH": 526
       },
       {
         "name": "r588-prose-cleanup",
-        "ageH": 522
+        "ageH": 526
       },
       {
         "name": "r587-metrics-struct",
-        "ageH": 522
+        "ageH": 527
       },
       {
         "name": "r586-orchestration-promote",
-        "ageH": 522
+        "ageH": 527
       },
       {
         "name": "r585-heal-trace",
-        "ageH": 522
+        "ageH": 527
       },
       {
         "name": "r584-monitor-heartbeat",
-        "ageH": 528
+        "ageH": 533
       },
       {
         "name": "r571-style-unify",
-        "ageH": 604
+        "ageH": 609
       },
       {
         "name": "r570-pending-card-exempt",
-        "ageH": 625
-      },
-      {
-        "name": "r569-heal-intent-exempt",
-        "ageH": 625
-      },
-      {
-        "name": "r568-audit-trace-surface",
-        "ageH": 625
-      },
-      {
-        "name": "r567-remaining-pages-patrol",
-        "ageH": 626
-      },
-      {
-        "name": "r566-dark-patrol",
-        "ageH": 626
-      },
-      {
-        "name": "r565-visual-patrol",
-        "ageH": 626
-      },
-      {
-        "name": "r564-pull-trace-wiring",
-        "ageH": 626
-      },
-      {
-        "name": "r563-audit-regression-lock",
-        "ageH": 626
-      },
-      {
-        "name": "r562-monitor-aggregate-wiring",
-        "ageH": 628
-      },
-      {
-        "name": "r561-patrol-trace-wiring",
         "ageH": 630
       },
       {
-        "name": "r560-lib-readme-roster",
+        "name": "r569-heal-intent-exempt",
+        "ageH": 630
+      },
+      {
+        "name": "r568-audit-trace-surface",
+        "ageH": 630
+      },
+      {
+        "name": "r567-remaining-pages-patrol",
+        "ageH": 630
+      },
+      {
+        "name": "r566-dark-patrol",
+        "ageH": 630
+      },
+      {
+        "name": "r565-visual-patrol",
+        "ageH": 630
+      },
+      {
+        "name": "r564-pull-trace-wiring",
         "ageH": 631
+      },
+      {
+        "name": "r563-audit-regression-lock",
+        "ageH": 631
+      },
+      {
+        "name": "r562-monitor-aggregate-wiring",
+        "ageH": 633
+      },
+      {
+        "name": "r561-patrol-trace-wiring",
+        "ageH": 635
+      },
+      {
+        "name": "r560-lib-readme-roster",
+        "ageH": 635
       },
       {
         "name": "r559-alert-history",
-        "ageH": 631
+        "ageH": 636
       },
       {
         "name": "r558-b1-capacity-resume",
-        "ageH": 632
+        "ageH": 637
       },
       {
         "name": "r557-plan-closeout",
-        "ageH": 634
+        "ageH": 638
       },
       {
         "name": "r556-legacy-and-xsp",
-        "ageH": 634
+        "ageH": 638
       },
       {
         "name": "r555-third-orchestrated",
-        "ageH": 634
+        "ageH": 639
       },
       {
         "name": "r554-archmode-agentroles",
-        "ageH": 634
+        "ageH": 639
       },
       {
         "name": "r553-rup-first-run",
-        "ageH": 635
+        "ageH": 640
       }
     ]
   },
   "alerts": [
     {
       "level": "WARN",
-      "text": "应跑未跑：骑手看板数据状态检查 —— 运行超时（距上次 272.2h），可用 run_task.ps1 -Auto 自愈",
+      "text": "应跑未跑：骑手答卷扫码确认取数（人工确认窗 + 超时跳过） —— 今日应跑（每日 19:30（WorkBuddy 自动化承接；到点检测问卷星登录态，已登录则取数落本地 xlsx，未登录由 WorkBuddy 会话提醒+等待至 20:00，超时跳过不阻断））但无任何留痕，可用 run_task.ps1 -Auto 自愈",
       "anchor": "sec-tasks"
     },
     {
       "level": "WARN",
-      "text": "应跑未跑：监控大盘聚合与告警推送 —— 运行超时（距上次 17.1h），需在对应自动化重跑并留痕",
+      "text": "应跑未跑：骑手看板数据状态检查 —— 运行超时（距上次 276.8h），可用 run_task.ps1 -Auto 自愈",
+      "anchor": "sec-tasks"
+    },
+    {
+      "level": "WARN",
+      "text": "应跑未跑：监控大盘聚合与告警推送 —— 运行超时（距上次 21.7h），需在对应自动化重跑并留痕",
       "anchor": "sec-tasks"
     },
     {
@@ -8361,7 +8370,7 @@
     },
     {
       "level": "WARN",
-      "text": "产物陈旧：通用运力监控（227h 未更新，阈值 26h）",
+      "text": "产物陈旧：通用运力监控（232h 未更新，阈值 26h）",
       "anchor": "sec-fresh"
     },
     {
@@ -8567,8 +8576,8 @@
       "mode": "mpa",
       "target": "多页站点 + assets/data",
       "last": {
-        "hash": "9bd05693",
-        "at": "2026-12-05T20:26:06+08:00",
+        "hash": "45a5337b",
+        "at": "2026-12-06T01:09:57+08:00",
         "msg": "Deploy: 主看板中心构建发布"
       }
     },
@@ -10665,7 +10674,7 @@
     },
     {
       "date": "2026-12-05",
-      "at": "2026-12-05 17:08:05",
+      "at": "2026-12-05 21:43:54",
       "score": 80,
       "grade": "良",
       "layers": [
@@ -10834,7 +10843,7 @@
     },
     "data": {
       "count": 17,
-      "totalKB": 2918,
+      "totalKB": 2918.8,
       "top": [
         {
           "name": "rider-detail.json",
@@ -10854,7 +10863,7 @@
         },
         {
           "name": "workbench.json",
-          "kb": 343.2
+          "kb": 343.9
         },
         {
           "name": "rider-agreements.json",
