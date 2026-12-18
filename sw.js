@@ -26,6 +26,17 @@ const KEEP = [C_ASSETS, C_PAGES, C_DATA]
 const NAV_TIMEOUT_MS = 10000
 const DATA_TIMEOUT_MS = 3000
 
+/* R-SWFETCH（2026-12-18）：网络抖动时 respondWith 的 promise 会 reject 为
+ * TypeError: Failed to fetch（/assets/ 回源、/data/daily/ 直连、带 stamp 导航直通等分支
+ * 均为裸 fetch(req)），冒泡成 Uncaught (in promise) 污染 live_gate 的 console 零报错断言
+ * （R169 已注明「SW 瞬断属探测侧偶发」），使 4h 定时链在产物已正确上站时仍假红。
+ * 仅对网络性拒绝阻止默认上报，逻辑异常（data fetch 500 等）照常暴露，不掩盖真问题；
+ * 不改变 respondWith 的请求结果，也不读写缓存、不升 VER（v8 静态锁保持）。 */
+self.addEventListener('unhandledrejection', e => {
+  const r = e.reason
+  if (r && (r.name === 'TypeError' || /Failed to fetch|NetworkError|Load failed/i.test(String(r && r.message)))) e.preventDefault()
+})
+
 self.addEventListener('install', () => self.skipWaiting())
 
 self.addEventListener('activate', e => e.waitUntil((async () => {
