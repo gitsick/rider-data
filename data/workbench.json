@@ -1,6 +1,6 @@
 {
   "schemaVer": 1,
-  "generatedAt": "2026-12-22 03:49:20",
+  "generatedAt": "2026-12-22 03:55:48",
   "runDate": "2026-12-22",
   "tasks": [
     {
@@ -1942,7 +1942,7 @@
         "trigger": "每小时整点（WorkBuddy 自动化承接；只读检查，不与 rider-detail-sync ：40 的部署链争锁）",
         "expect": true,
         "overdue": true,
-        "overdueText": "运行超时（距上次 666.9h）"
+        "overdueText": "运行超时（距上次 667h）"
       },
       "timer": null,
       "heal": {
@@ -2758,7 +2758,7 @@
         "trigger": "每 2 小时（FREQ=HOURLY;INTERVAL=2；2026-11-14 起桌面自动化承接）",
         "expect": true,
         "overdue": true,
-        "overdueText": "运行超时（距上次 411.8h）"
+        "overdueText": "运行超时（距上次 411.9h）"
       },
       "timer": {
         "state": "ok",
@@ -3750,7 +3750,7 @@
       {
         "level": "PASS",
         "item": "仓库漂移",
-        "msg": "最新提交: 57b55f45 2026-12-21 11:18:10 +0800 Deploy: 主看板中心构建发布"
+        "msg": "最新提交: bb3d3f00 2026-12-22 11:49:30 +0800 Deploy: 主看板中心构建发布"
       },
       {
         "level": "PASS",
@@ -3760,12 +3760,12 @@
       {
         "level": "WARN",
         "item": "rider-data",
-        "msg": "运力监控日更数据已 597 小时未刷新（阈值 26h）——每日管线可能断链/失败"
+        "msg": "运力监控日更数据已 622 小时未刷新（阈值 26h）——每日管线可能断链/失败"
       },
       {
         "level": "PASS",
         "item": "assessment-legacy",
-        "msg": "单文件产物存在（731 小时前生成）"
+        "msg": "单文件产物存在（756 小时前生成）"
       },
       {
         "level": "PASS",
@@ -3775,12 +3775,12 @@
       {
         "level": "WARN",
         "item": "监控大盘",
-        "msg": "monitor_status 已 387 小时未聚合（阈值 5h，节奏每 2h）——聚合任务疑似断链"
+        "msg": "monitor_status 已 411 小时未聚合（阈值 5h，节奏每 2h）——聚合任务疑似断链"
       },
       {
         "level": "PASS",
         "item": "访问源",
-        "msg": "源新鲜（最新对象 0h 前）且消费同步（滞后 0h 内）"
+        "msg": "源新鲜（最新对象 15h 前）且消费同步（滞后 0h 内）"
       },
       {
         "level": "PASS",
@@ -3930,7 +3930,7 @@
       {
         "level": "WARN",
         "item": "调度配置",
-        "msg": "[rider-data-status] 运行超时（距上次 642 h，预期每 1h）——疑似断链"
+        "msg": "[rider-data-status] 运行超时（距上次 667 h，预期每 1h）——疑似断链"
       },
       {
         "level": "PASS",
@@ -3990,7 +3990,7 @@
       {
         "level": "WARN",
         "item": "调度配置",
-        "msg": "[monitor-aggregate] 运行超时（距上次 387 h，预期每 2h）——疑似断链"
+        "msg": "[monitor-aggregate] 运行超时（距上次 411 h，预期每 2h）——疑似断链"
       },
       {
         "level": "PASS",
@@ -4125,7 +4125,7 @@
       {
         "level": "PASS",
         "item": "SkipTests 留痕",
-        "msg": "共 25 行；最近：2026-12-17 12:23:14 | channel=rider-data | mode=cutover | user=hua'wei | reason=reissue"
+        "msg": "共 26 行；最近：2026-12-21 11:27:46 | channel=rider-data | mode=cutover | user=hua'wei | reason=reissue"
       },
       {
         "level": "PASS",
@@ -4155,7 +4155,7 @@
       {
         "level": "PASS",
         "item": "发布清单",
-        "msg": "[rider-data] 回滚可用：整树备份在位（2026-12-21 11:18:03 替换，含 10 文件）"
+        "msg": "[rider-data] 回滚可用：整树备份在位（2026-12-22 11:49:27 替换，含 15 文件）"
       },
       {
         "level": "PASS",
@@ -4170,7 +4170,7 @@
       {
         "level": "WARN",
         "item": "监控聚合自监控兑底",
-        "msg": "[src=monitor-self] {\"level\": \"WARN\", \"src\": \"monitor-self\", \"text\": \"监控大盘聚合停跑 387.5 小时（generatedAt=2026-12-05 08:00:24，阈值 26h）——告警器自身失联则全部告警静默，需恢复聚合\"}"
+        "msg": "[src=monitor-self] {\"level\": \"WARN\", \"src\": \"monitor-self\", \"text\": \"监控大盘聚合停跑 411.9 小时（generatedAt=2026-12-05 08:00:24，阈值 26h）——告警器自身失联则全部告警静默，需恢复聚合\"}"
       }
     ],
     "history": [
@@ -4249,7 +4249,7 @@
       "layer": "门禁层",
       "anchor": "sec-gates",
       "status": "PASS",
-      "detail": "本轮发布前置 10 段全过（2026-12-22 11:49:19）"
+      "detail": "上轮全链 12 段全过（2026-12-22 11:55:42）"
     },
     {
       "layer": "项目层",
@@ -4905,7 +4905,7 @@
             }
           ]
         },
-        "ageH": 767,
+        "ageH": 768,
         "totalH": 0,
         "deltaH": -1,
         "gapH": 39
@@ -5013,7 +5013,7 @@
             }
           ]
         },
-        "ageH": 854,
+        "ageH": 855,
         "totalH": 0,
         "deltaH": 0,
         "gapH": 1
@@ -6309,7 +6309,7 @@
             }
           ]
         },
-        "ageH": 1025,
+        "ageH": 1026,
         "totalH": 0,
         "deltaH": -1,
         "gapH": 0
@@ -6525,7 +6525,7 @@
             }
           ]
         },
-        "ageH": 1028,
+        "ageH": 1029,
         "totalH": 0,
         "deltaH": 0,
         "gapH": 0
@@ -7958,7 +7958,7 @@
         "name": "r556-legacy-and-xsp",
         "pct": 40,
         "sev": "",
-        "ageH": 1028
+        "ageH": 1029
       },
       {
         "name": "r557-plan-closeout",
@@ -7982,7 +7982,7 @@
         "name": "r560-lib-readme-roster",
         "pct": 40,
         "sev": "",
-        "ageH": 1025
+        "ageH": 1026
       },
       {
         "name": "r561-patrol-trace-wiring",
@@ -8126,7 +8126,7 @@
         "name": "r647-legacy-exempt",
         "pct": 80,
         "sev": "done",
-        "ageH": 854
+        "ageH": 855
       },
       {
         "name": "r676-ux-checkup-reports",
@@ -8138,7 +8138,7 @@
         "name": "r722-theme",
         "pct": 0,
         "sev": "",
-        "ageH": 767
+        "ageH": 768
       },
       {
         "name": "r705-negdrill",
@@ -8275,7 +8275,7 @@
       },
       {
         "name": "r560-lib-readme-roster",
-        "ageH": 1025
+        "ageH": 1026
       },
       {
         "name": "r559-alert-history",
@@ -8291,7 +8291,7 @@
       },
       {
         "name": "r556-legacy-and-xsp",
-        "ageH": 1028
+        "ageH": 1029
       },
       {
         "name": "r555-third-orchestrated",
@@ -8330,12 +8330,12 @@
     },
     {
       "level": "WARN",
-      "text": "应跑未跑：骑手看板数据状态检查 —— 运行超时（距上次 666.9h），可用 run_task.ps1 -Auto 自愈",
+      "text": "应跑未跑：骑手看板数据状态检查 —— 运行超时（距上次 667h），可用 run_task.ps1 -Auto 自愈",
       "anchor": "sec-tasks"
     },
     {
       "level": "WARN",
-      "text": "应跑未跑：监控大盘聚合与告警推送 —— 运行超时（距上次 411.8h），需在对应自动化重跑并留痕",
+      "text": "应跑未跑：监控大盘聚合与告警推送 —— 运行超时（距上次 411.9h），需在对应自动化重跑并留痕",
       "anchor": "sec-tasks"
     },
     {
@@ -8561,8 +8561,8 @@
       "mode": "mpa",
       "target": "多页站点 + assets/data",
       "last": {
-        "hash": "5fecae79",
-        "at": "2026-12-21T11:27:51+08:00",
+        "hash": "bb3d3f00",
+        "at": "2026-12-22T11:49:30+08:00",
         "msg": "Deploy: 主看板中心构建发布"
       }
     },
@@ -9023,10 +9023,10 @@
     }
   },
   "gates": {
-    "runAt": "2026-12-22 11:49:19",
+    "runAt": "2026-12-22 11:55:42",
     "allPass": true,
-    "scope": "pre-deploy",
-    "label": "本轮发布前置快照（构建+门禁；部署与线上回验随链末补发上站）",
+    "scope": "complete",
+    "label": "全链快照（含部署与线上回验）",
     "stages": [
       {
         "name": "visits",
@@ -9087,17 +9087,22 @@
         "pass": true,
         "seconds": 33.5,
         "note": ""
+      },
+      {
+        "name": "deploy",
+        "pass": true,
+        "seconds": 40,
+        "note": "拷贝回验 164 文件 repo≡dist（MD5）"
+      },
+      {
+        "name": "live_gate",
+        "pass": true,
+        "seconds": 342.2,
+        "note": "指纹+探针 data/rider-status.json 生效；11 页线上冒烟全过"
       }
     ]
   },
   "gatesHistory": [
-    {
-      "runAt": "2026-12-07 16:20:17",
-      "scope": "complete",
-      "allPass": true,
-      "totalSec": 715.1,
-      "fails": []
-    },
     {
       "runAt": "2026-12-07 22:48:30",
       "scope": "pre-deploy",
@@ -9299,6 +9304,13 @@
       "scope": "pre-deploy",
       "allPass": true,
       "totalSec": 1729.5,
+      "fails": []
+    },
+    {
+      "runAt": "2026-12-22 11:55:42",
+      "scope": "complete",
+      "allPass": true,
+      "totalSec": 2111.7,
       "fails": []
     }
   ],
@@ -10967,7 +10979,7 @@
     },
     {
       "date": "2026-12-22",
-      "at": "2026-12-22 03:49:20",
+      "at": "2026-12-22 03:55:48",
       "score": 80,
       "grade": "良",
       "layers": [
@@ -11136,7 +11148,7 @@
     },
     "data": {
       "count": 17,
-      "totalKB": 3085.4,
+      "totalKB": 3085.2,
       "top": [
         {
           "name": "rider-detail.json",
@@ -11156,7 +11168,7 @@
         },
         {
           "name": "workbench.json",
-          "kb": 349.8
+          "kb": 349.6
         },
         {
           "name": "rider-agreements.json",
