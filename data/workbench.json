@@ -1,6 +1,6 @@
 {
   "schemaVer": 1,
-  "generatedAt": "2026-12-29 03:35:37",
+  "generatedAt": "2026-12-29 03:42:23",
   "runDate": "2026-12-29",
   "tasks": [
     {
@@ -1942,7 +1942,7 @@
         "trigger": "每小时整点（WorkBuddy 自动化承接；只读检查，不与 rider-detail-sync ：40 的部署链争锁）",
         "expect": true,
         "overdue": true,
-        "overdueText": "运行超时（距上次 834.7h）"
+        "overdueText": "运行超时（距上次 834.8h）"
       },
       "timer": null,
       "heal": {
@@ -2758,7 +2758,7 @@
         "trigger": "每 2 小时（FREQ=HOURLY;INTERVAL=2；2026-11-14 起桌面自动化承接）",
         "expect": true,
         "overdue": true,
-        "overdueText": "运行超时（距上次 579.6h）"
+        "overdueText": "运行超时（距上次 579.7h）"
       },
       "timer": {
         "state": "ok",
@@ -3750,7 +3750,7 @@
       {
         "level": "PASS",
         "item": "仓库漂移",
-        "msg": "最新提交: 22c4c106 2026-12-29 11:27:33 +0800 Deploy: 主看板中心构建发布"
+        "msg": "最新提交: 64464692 2026-12-29 11:35:48 +0800 Deploy: 主看板中心构建发布"
       },
       {
         "level": "PASS",
@@ -3760,7 +3760,7 @@
       {
         "level": "WARN",
         "item": "rider-data",
-        "msg": "运力监控日更数据已 789 小时未刷新（阈值 26h）——每日管线可能断链/失败"
+        "msg": "运力监控日更数据已 790 小时未刷新（阈值 26h）——每日管线可能断链/失败"
       },
       {
         "level": "PASS",
@@ -4125,7 +4125,7 @@
       {
         "level": "PASS",
         "item": "SkipTests 留痕",
-        "msg": "共 32 行；最近：2026-12-28 10:42:13 | channel=rider-data | mode=cutover | user=hua'wei | reason=reissue"
+        "msg": "共 33 行；最近：2026-12-29 11:34:58 | channel=rider-data | mode=cutover | user=hua'wei | reason=reissue"
       },
       {
         "level": "PASS",
@@ -4155,7 +4155,7 @@
       {
         "level": "PASS",
         "item": "发布清单",
-        "msg": "[rider-data] 回滚可用：整树备份在位（2026-12-29 11:27:29 替换，含 15 文件）"
+        "msg": "[rider-data] 回滚可用：整树备份在位（2026-12-29 11:35:45 替换，含 1 文件）"
       },
       {
         "level": "PASS",
@@ -4170,7 +4170,7 @@
       {
         "level": "WARN",
         "item": "监控聚合自监控兑底",
-        "msg": "[src=monitor-self] {\"level\": \"WARN\", \"src\": \"monitor-self\", \"text\": \"监控大盘聚合停跑 579.6 小时（generatedAt=2026-12-05 08:00:24，阈值 26h）——告警器自身失联则全部告警静默，需恢复聚合\"}"
+        "msg": "[src=monitor-self] {\"level\": \"WARN\", \"src\": \"monitor-self\", \"text\": \"监控大盘聚合停跑 579.7 小时（generatedAt=2026-12-05 08:00:24，阈值 26h）——告警器自身失联则全部告警静默，需恢复聚合\"}"
       }
     ],
     "history": [
@@ -4249,7 +4249,7 @@
       "layer": "门禁层",
       "anchor": "sec-gates",
       "status": "PASS",
-      "detail": "本轮发布前置 10 段全过（2026-12-29 11:35:36）"
+      "detail": "上轮全链 12 段全过（2026-12-29 11:42:17）"
     },
     {
       "layer": "项目层",
@@ -4274,7 +4274,7 @@
           "size": 411132
         }
       ],
-      "ageHours": 789,
+      "ageHours": 790,
       "stale": true,
       "staleThreshold": 26,
       "dataDate": "2026-11-18",
@@ -4581,7 +4581,7 @@
             }
           ]
         },
-        "ageH": 862,
+        "ageH": 863,
         "totalH": 887,
         "deltaH": 803,
         "gapH": 0
@@ -4635,7 +4635,7 @@
             }
           ]
         },
-        "ageH": 862,
+        "ageH": 863,
         "totalH": 84,
         "deltaH": 0,
         "gapH": 0
@@ -4959,7 +4959,7 @@
             }
           ]
         },
-        "ageH": 974,
+        "ageH": 975,
         "totalH": 1,
         "deltaH": 1,
         "gapH": 48
@@ -5175,7 +5175,7 @@
             }
           ]
         },
-        "ageH": 1025,
+        "ageH": 1026,
         "totalH": 1,
         "deltaH": 0,
         "gapH": 1
@@ -5769,7 +5769,7 @@
             }
           ]
         },
-        "ageH": 1187,
+        "ageH": 1188,
         "totalH": null,
         "deltaH": null,
         "gapH": 0
@@ -6093,7 +6093,7 @@
             }
           ]
         },
-        "ageH": 1188,
+        "ageH": 1189,
         "totalH": 0,
         "deltaH": -1,
         "gapH": 0
@@ -6255,7 +6255,7 @@
             }
           ]
         },
-        "ageH": 1192,
+        "ageH": 1193,
         "totalH": 0,
         "deltaH": 0,
         "gapH": 1
@@ -7988,7 +7988,7 @@
         "name": "r561-patrol-trace-wiring",
         "pct": 40,
         "sev": "",
-        "ageH": 1192
+        "ageH": 1193
       },
       {
         "name": "r562-monitor-aggregate-wiring",
@@ -8006,7 +8006,7 @@
         "name": "r564-pull-trace-wiring",
         "pct": 80,
         "sev": "",
-        "ageH": 1188
+        "ageH": 1189
       },
       {
         "name": "r565-visual-patrol",
@@ -8042,7 +8042,7 @@
         "name": "r570-pending-card-exempt",
         "pct": 20,
         "sev": "",
-        "ageH": 1187
+        "ageH": 1188
       },
       {
         "name": "r571-style-unify",
@@ -8108,7 +8108,7 @@
         "name": "r644-teamflow-p2",
         "pct": 80,
         "sev": "done",
-        "ageH": 1025
+        "ageH": 1026
       },
       {
         "name": "r645-teamflow-p2b",
@@ -8132,7 +8132,7 @@
         "name": "r676-ux-checkup-reports",
         "pct": 0,
         "sev": "",
-        "ageH": 974
+        "ageH": 975
       },
       {
         "name": "r722-theme",
@@ -8168,13 +8168,13 @@
         "name": "r718-orch",
         "pct": 100,
         "sev": "done",
-        "ageH": 862
+        "ageH": 863
       },
       {
         "name": "20261017-efficiency-naming",
         "pct": 100,
         "sev": "done",
-        "ageH": 862
+        "ageH": 863
       }
     ],
     "stall": {
@@ -8235,7 +8235,7 @@
       },
       {
         "name": "r570-pending-card-exempt",
-        "ageH": 1187
+        "ageH": 1188
       },
       {
         "name": "r569-heal-intent-exempt",
@@ -8259,7 +8259,7 @@
       },
       {
         "name": "r564-pull-trace-wiring",
-        "ageH": 1188
+        "ageH": 1189
       },
       {
         "name": "r563-audit-regression-lock",
@@ -8271,7 +8271,7 @@
       },
       {
         "name": "r561-patrol-trace-wiring",
-        "ageH": 1192
+        "ageH": 1193
       },
       {
         "name": "r560-lib-readme-roster",
@@ -8330,12 +8330,12 @@
     },
     {
       "level": "WARN",
-      "text": "应跑未跑：骑手看板数据状态检查 —— 运行超时（距上次 834.7h），可用 run_task.ps1 -Auto 自愈",
+      "text": "应跑未跑：骑手看板数据状态检查 —— 运行超时（距上次 834.8h），可用 run_task.ps1 -Auto 自愈",
       "anchor": "sec-tasks"
     },
     {
       "level": "WARN",
-      "text": "应跑未跑：监控大盘聚合与告警推送 —— 运行超时（距上次 579.6h），需在对应自动化重跑并留痕",
+      "text": "应跑未跑：监控大盘聚合与告警推送 —— 运行超时（距上次 579.7h），需在对应自动化重跑并留痕",
       "anchor": "sec-tasks"
     },
     {
@@ -8355,7 +8355,7 @@
     },
     {
       "level": "WARN",
-      "text": "产物陈旧：通用运力监控（789h 未更新，阈值 26h）",
+      "text": "产物陈旧：通用运力监控（790h 未更新，阈值 26h）",
       "anchor": "sec-fresh"
     },
     {
@@ -8561,8 +8561,8 @@
       "mode": "mpa",
       "target": "多页站点 + assets/data",
       "last": {
-        "hash": "661cb496",
-        "at": "2026-12-29T11:35:04+08:00",
+        "hash": "64464692",
+        "at": "2026-12-29T11:35:48+08:00",
         "msg": "Deploy: 主看板中心构建发布"
       }
     },
@@ -9023,10 +9023,10 @@
     }
   },
   "gates": {
-    "runAt": "2026-12-29 11:35:36",
+    "runAt": "2026-12-29 11:42:17",
     "allPass": true,
-    "scope": "pre-deploy",
-    "label": "本轮发布前置快照（构建+门禁；部署与线上回验随链末补发上站）",
+    "scope": "complete",
+    "label": "全链快照（含部署与线上回验）",
     "stages": [
       {
         "name": "visits",
@@ -9087,17 +9087,22 @@
         "pass": true,
         "seconds": 31.2,
         "note": ""
+      },
+      {
+        "name": "deploy",
+        "pass": true,
+        "seconds": 39.8,
+        "note": "拷贝回验 164 文件 repo≡dist（MD5）"
+      },
+      {
+        "name": "live_gate",
+        "pass": true,
+        "seconds": 359.7,
+        "note": "指纹+探针 data/workbench.json 生效；11 页线上冒烟全过"
       }
     ]
   },
   "gatesHistory": [
-    {
-      "runAt": "2026-12-11 09:22:04",
-      "scope": "complete",
-      "allPass": true,
-      "totalSec": 816.1,
-      "fails": []
-    },
     {
       "runAt": "2026-12-11 12:11:20",
       "scope": "pre-deploy",
@@ -9299,6 +9304,13 @@
       "scope": "pre-deploy",
       "allPass": true,
       "totalSec": 260.1,
+      "fails": []
+    },
+    {
+      "runAt": "2026-12-29 11:42:17",
+      "scope": "complete",
+      "allPass": true,
+      "totalSec": 659.6,
       "fails": []
     }
   ],
@@ -11079,7 +11091,7 @@
     },
     {
       "date": "2026-12-29",
-      "at": "2026-12-29 03:35:37",
+      "at": "2026-12-29 03:42:23",
       "score": 80,
       "grade": "良",
       "layers": [
@@ -11248,7 +11260,7 @@
     },
     "data": {
       "count": 17,
-      "totalKB": 3143.3,
+      "totalKB": 3143,
       "top": [
         {
           "name": "rider-detail.json",
@@ -11268,7 +11280,7 @@
         },
         {
           "name": "workbench.json",
-          "kb": 352
+          "kb": 351.7
         },
         {
           "name": "rider-agreements.json",
